@@ -1,0 +1,27 @@
+:root {
+  /* whipped cream */
+  --color-bg: #FFF8E7;
+  --color-surface: #FFFDF6;
+  /* ladyfinger / graham cracker */
+  --color-surface-alt: #F3E3C3;
+  --color-border: #E6CFA0;
+  --color-text: #4A3418;
+  --color-text-muted: #8A6B42;
+  /* ripe mango */
+  --color-accent: #FFB627;
+  --color-accent-strong: #F28C0F;
+  --color-on-accent: #3A2610;
+  /* states */
+  --color-new: #F76707;
+  --color-success: #7FA650;
+  --color-danger: #D9534F;
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --radius-1: 8px;
+  --radius-2: 16px;
+  --shadow-1: 0 2px 8px rgba(74, 52, 24, 0.12);
+  --font-base: system-ui, sans-serif;
+}
