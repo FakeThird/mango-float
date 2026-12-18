@@ -1,5 +1,5 @@
 // File: server/services/ratelimit.service.js
-// Purpose: Serial task queue enforcing Jikan limits (3 per second, 60 per minute).
+// Purpose: Serial task queue throttling outgoing MAL requests (3 per second, 60 per minute).
 
 const LIMITS = [
   { max: 3, windowMs: 1000 },
