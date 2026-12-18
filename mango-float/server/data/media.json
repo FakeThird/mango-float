@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "dd49ad3d-0cb9-48ee-8c3e-5c0b2ed9545a",
+    "malId": null,
+    "title": "Solo Leveling",
+    "type": "manhwa",
+    "author": "",
+    "coverUrl": "",
+    "publishStatus": "unknown",
+    "totalChapters": 0,
+    "currentChapter": 50,
+    "readingStatus": "continuing",
+    "rating": 0,
+    "starred": true,
+    "bookmarkUrl": null,
+    "source": "manual",
+    "matched": false,
+    "latestKnownChapter": 0,
+    "latestSourceUrl": null,
+    "hasNewChapter": false,
+    "lastChecked": null,
+    "addedAt": "2026-12-18T17:20:14.133Z"
+  }
+]

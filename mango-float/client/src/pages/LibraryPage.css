@@ -1,0 +1,27 @@
+    /* File: client/src/pages/LibraryPage.css
+   Purpose: Styles for the Library page list and status messages; values come from tokens.css. */
+
+.library__message {
+  color: var(--color-text-muted);
+}
+
+.library__message--error {
+  color: var(--color-danger);
+}
+
+.library__list {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.library__item {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+}
