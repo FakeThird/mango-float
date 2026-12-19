@@ -1,0 +1,130 @@
+/* File: tools/bookmark-import/review-ui/review.css
+   Purpose: Styles for the review page; values come from tokens.css. */
+
+.review {
+  display: grid;
+  gap: var(--space-3);
+  max-width: 760px;
+  margin: 0 auto;
+  padding: var(--space-4);
+}
+
+.review__progress,
+.review__meta,
+.review__message {
+  color: var(--color-text-muted);
+}
+
+.review__meta {
+  font-size: 0.85rem;
+}
+
+.review__message--error {
+  color: var(--color-danger);
+}
+
+.review__card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  box-shadow: var(--shadow-1);
+}
+
+.review__url {
+  font-size: 0.85rem;
+  overflow-wrap: anywhere;
+}
+
+.review__search {
+  display: flex;
+  gap: var(--space-2);
+}
+
+.review__search input {
+  flex: 1;
+}
+
+.review__candidates {
+  display: grid;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.review__candidate {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-1);
+  cursor: pointer;
+}
+
+.review__candidate--selected {
+  background: var(--color-surface-alt);
+  border-color: var(--color-accent-strong);
+}
+
+.review__candidate--disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.review__cover {
+  flex-shrink: 0;
+  width: 48px;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-1);
+  background: var(--color-surface-alt);
+}
+
+.review__candidate-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.review__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-3);
+}
+
+.review__field {
+  display: grid;
+  gap: var(--space-1);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
+}
+
+.review__field input,
+.review__field select {
+  color: var(--color-text);
+}
+
+.review__field--wide {
+  grid-column: 1 / -1;
+}
+
+.review__field--check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.review__actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--space-2);
+}
+
+.review__save {
+  background: var(--color-accent);
+  border-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}
