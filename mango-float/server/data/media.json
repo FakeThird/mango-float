@@ -1,1 +1,24 @@
-[]
+[
+  {
+    "id": "16044a3b-8732-415d-85f8-2c58019cefc2",
+    "malId": 121496,
+    "title": "Solo Leveling",
+    "type": "manhwa",
+    "author": "Chugong, Sung-rak Jang, Disciples",
+    "coverUrl": "https://cdn.myanimelist.net/images/manga/3/222295l.jpg",
+    "publishStatus": "finished",
+    "totalChapters": 201,
+    "currentChapter": 201,
+    "readingStatus": "finished",
+    "rating": 8,
+    "starred": false,
+    "bookmarkUrl": null,
+    "source": "manual",
+    "matched": true,
+    "latestKnownChapter": 0,
+    "latestSourceUrl": null,
+    "hasNewChapter": false,
+    "lastChecked": null,
+    "addedAt": "2026-12-19T05:12:42.930Z"
+  }
+]

@@ -1,0 +1,20 @@
+/* File: client/src/components/SearchBar/SearchBar.css
+   Purpose: Styles for the search input row; values come from tokens.css. */
+
+.search-bar {
+  display: flex;
+  flex: 1;
+  gap: var(--space-2);
+  min-width: 260px;
+}
+
+.search-bar__input {
+  flex: 1;
+}
+
+.search-bar__submit {
+  background: var(--color-accent);
+  border-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+  font-weight: 700;
+}

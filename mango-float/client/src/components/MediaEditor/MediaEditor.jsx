@@ -10,9 +10,16 @@ import './MediaEditor.css';
 
 const toCount = (value) => Math.max(0, Math.floor(Number(value) || 0));
 
-export default function MediaEditor({ media, onSave, onCancel }) {
+export default function MediaEditor({   
+  media,
+  heading = 'Edit media',
+  submitLabel = 'Save',
+  onSave,
+  onCancel, 
+}) {
   const [form, setForm] = useState({
     title: media.title,
+    coverUrl: media.coverUrl,
     author: media.author,
     type: media.type,
     readingStatus: media.readingStatus,
@@ -35,6 +42,7 @@ export default function MediaEditor({ media, onSave, onCancel }) {
     try {
       await onSave({
         title: form.title.trim(),
+        coverUrl: form.coverUrl.trim(),
         author: form.author.trim(),
         type: form.type,
         readingStatus: form.readingStatus,
@@ -53,7 +61,7 @@ export default function MediaEditor({ media, onSave, onCancel }) {
   return (
     <div className="media-editor__overlay" role="dialog" aria-modal="true">
       <form className="media-editor" onSubmit={handleSubmit}>
-        <h2>Edit media</h2>
+        <h2>{heading}</h2>
 
         <label className="media-editor__field" htmlFor="editor-title">
           Title
@@ -124,6 +132,16 @@ export default function MediaEditor({ media, onSave, onCancel }) {
           </label>
         </div>
 
+        <label className="media-editor__field" htmlFor="editor-cover">
+          Cover URL
+          <input
+            id="editor-cover"
+            type="url"
+            value={form.coverUrl}
+            onChange={(event) => setField('coverUrl', event.target.value)}
+          />
+        </label>
+
         <label className="media-editor__field" htmlFor="editor-bookmark">
           Bookmark URL
           <input
@@ -154,7 +172,7 @@ export default function MediaEditor({ media, onSave, onCancel }) {
             Cancel
           </button>
           <button type="submit" className="media-editor__save" disabled={saving}>
-            {saving ? 'Saving...' : 'Save'}
+            {saving ? 'Saving...' : submitLabel}
           </button>
         </div>
       </form>

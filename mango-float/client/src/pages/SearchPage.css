@@ -1,0 +1,29 @@
+/* File: client/src/pages/SearchPage.css
+   Purpose: Styles for the Search page header, messages, and results list; values come from tokens.css. */
+
+.search-page__header {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
+
+.search-page__message {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}
+
+.search-page__message--error {
+  color: var(--color-danger);
+}
+
+.search-page__message--success {
+  color: var(--color-success);
+}
+
+.search-page__results {
+  list-style: none;
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-3);
+}
