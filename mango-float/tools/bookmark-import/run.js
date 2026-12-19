@@ -6,7 +6,7 @@ import path from 'node:path';
 import { exec } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { readBookmarks } from './bookmarkReader.js';
-import { deriveQuery, extractChapter } from './titleCleaner.js';
+import { deriveQuery, extractChapter } from '../../server/utils/titleCleaner.js';
 import { createImportRouter } from './importRoutes.js';
 import { getAll } from '../../server/services/storage.service.js';
 
