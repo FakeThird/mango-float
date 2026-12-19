@@ -26,6 +26,7 @@ export const api = {
   createMedia: (data) => request('/media', { method: 'POST', body: JSON.stringify(data) }),
   updateMedia: (id, data) => request(`/media/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteMedia: (id) => request(`/media/${id}`, { method: 'DELETE' }),
-  searchManga: (query) => request(`/search?q=${encodeURIComponent(query)}`),
-  getManga: (malId) => request(`/search/${malId}`),
+  lookup: (query) => request(`/lookup?q=${encodeURIComponent(query)}`),
+  lookupRecord: (sources) =>
+    request('/lookup/record', { method: 'POST', body: JSON.stringify({ sources }) }),
 };

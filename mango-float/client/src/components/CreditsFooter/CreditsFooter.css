@@ -1,0 +1,13 @@
+/* File: client/src/components/CreditsFooter/CreditsFooter.css
+   Purpose: Styles for the credits footer; values come from tokens.css. */
+
+.credits {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-2) var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-border);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}

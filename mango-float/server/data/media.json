@@ -1,82 +1,185 @@
 [
   {
     "malId": 121496,
-    "externalIds": {},
+    "externalIds": {
+      "anilist": "105398",
+      "mangadex": "32d76d19-8a05-4db0-9fc2-e0b0648fe9d0",
+      "mangaupdates": "15180124327"
+    },
     "title": "Solo Leveling",
-    "otherTitles": [],
+    "otherTitles": [
+      "Na Honjaman Level Up",
+      "I Level Up Alone",
+      "나 혼자만 레벨업"
+    ],
     "type": "manhwa",
     "isAdult": false,
     "author": "Chugong, Sung-rak Jang, Disciples",
-    "staff": [],
-    "coverUrl": "https://cdn.myanimelist.net/images/manga/3/222295l.jpg",
-    "synopsis": "",
-    "background": "",
-    "startDate": null,
-    "endDate": null,
-    "genres": [],
-    "tags": [],
-    "serialization": [],
+    "staff": [
+      {
+        "name": "Chugong",
+        "role": "Story"
+      },
+      {
+        "name": "Sung-rak Jang",
+        "role": "Art"
+      },
+      {
+        "name": "Disciples",
+        "role": "Art"
+      }
+    ],
+    "coverUrl": "https://cdn.myanimelist.net/images/manga/3/222295l.webp",
+    "synopsis": "Ten years ago, \"the Gate\" appeared and connected the real world with the realm of magic and monsters. To combat these vile beasts, ordinary people received superhuman powers and became known as \"Hunters.\" Twenty-year-old Sung Jin-Woo is one such Hunter, but he is known as the \"World's Weakest,\" owing to his pathetic power compared to even a measly E-Rank. Still, he hunts monsters tirelessly in low-rank Gates to pay for his mother's medical bills.\n\nHowever, this miserable lifestyle changes when Jin-Woo—believing himself to be the only one left to die in a mission gone terribly wrong—awakens in a hospital three days later to find a mysterious screen floating in front of him. This \"Quest Log\" demands that Jin-Woo completes an unrealistic and intense training program, or face an appropriate penalty. Initially reluctant to comply because of the quest's rigor, Jin-Woo soon finds that it may just transform him into one of the world's most fearsome Hunters.",
+    "background": "Solo Leveling is a webtoon series which was officially published in book format by D&C Media (디앤씨미디어) from September 26, 2019, to October 20, 2025. It originally ended with 179 chapters on December 29, 2021, and side stories began serialization on January 20, 2023. The side stories are drawn by Disciples after the death of original artist Sung-rak Jang.\n\nThe series has been published digitally in English by Tappytoon since June 4, 2020, and in print by Yen Press since March 2, 2021. It has also been published in French by Delcourt since April 7, 2021; and in Italian by Edizioni Star Comics since April 21, 2021.",
+    "startDate": "2018-03-04",
+    "endDate": "2023-05-31",
+    "genres": [
+      "Action",
+      "Adult Cast",
+      "Adventure",
+      "Fantasy",
+      "Urban Fantasy"
+    ],
+    "tags": [
+      "Dungeon",
+      "Male Protagonist",
+      "Super Power",
+      "Full Color",
+      "Necromancy",
+      "Magic",
+      "Urban Fantasy",
+      "Creature Taming",
+      "Primarily Adult Cast",
+      "Long Strip",
+      "Politics",
+      "Post-Apocalyptic",
+      "Demons",
+      "Video Games",
+      "Tragedy",
+      "Foreign",
+      "Anti-Hero",
+      "Heterosexual",
+      "Assassins",
+      "Snowscape",
+      "Marriage"
+    ],
+    "serialization": [
+      "KakaoPage"
+    ],
     "sourceMaterial": "",
-    "statistics": {},
+    "statistics": {
+      "score": 8.54,
+      "rank": 147,
+      "popularity": 5,
+      "members": 633810,
+      "favourites": 33334,
+      "scoredBy": 378675
+    },
     "publishStatus": "finished",
     "totalChapters": 201,
     "currentChapter": 201,
     "readingStatus": "finished",
-    "rating": 8,
+    "rating": 7,
     "starred": false,
     "bookmarkUrl": null,
     "source": "manual",
     "matched": true,
-    "latestKnownChapter": 0,
+    "latestKnownChapter": 200,
     "latestSourceUrl": null,
     "hasNewChapter": false,
     "lastChecked": null,
-    "id": "16044a3b-8732-415d-85f8-2c58019cefc2",
-    "addedAt": "2026-12-19T05:12:42.930Z"
+    "id": "30c8a176-b292-4bd7-8696-ef9e1684d90b",
+    "addedAt": "2026-12-19T15:03:07.961Z"
   },
   {
-    "id": "fa49d72c-b656-4fe7-9267-029b61d0546a",
+    "id": "5ec43a53-f46e-414e-ab74-142858d6225a",
     "malId": null,
-    "externalIds": {},
-    "title": "Schema Test",
-    "otherTitles": [],
+    "externalIds": {
+      "anilist": "111748",
+      "mangadex": "1c5f98e8-9516-468f-8b64-2bac7e257709",
+      "mangaupdates": "12343069165",
+      "pornhwadb": "70"
+    },
+    "title": "My Kingdom",
+    "otherTitles": [
+      "Jageun Jeonjaeng",
+      "작은 전쟁",
+      "Silent War",
+      "生残賭博",
+      "衝突"
+    ],
     "type": "pornhwa",
     "isAdult": true,
-    "author": "",
+    "author": "Tharchog, Yansae",
     "staff": [
       {
-        "name": "Test Author",
+        "name": "Tharchog",
         "role": "Story"
+      },
+      {
+        "name": "Yansae",
+        "role": "Art"
+      },
+      {
+        "name": "Oz",
+        "role": "Coloring (chs 17-52, 69-160)"
       }
     ],
-    "coverUrl": "",
-    "synopsis": "",
+    "coverUrl": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx111748-Bgn026tOq9Kp.jpg",
+    "synopsis": "We often follow stories of a man at the very top, surrounded by his harem. But what happens when we follow the man behind him, scheming to take it all out from under him? A drama of Machiavellian proportions, what's his is mine now.\n\n(Source: TOPTOON+)",
     "background": "",
-    "startDate": "2020-05",
-    "endDate": null,
+    "startDate": "2018-08-24",
+    "endDate": "2022-02-09",
     "genres": [
+      "Action",
+      "Drama",
+      "Hentai",
       "Romance"
     ],
-    "tags": [],
+    "tags": [
+      "Revenge",
+      "Nudity",
+      "Full Color",
+      "Male Protagonist",
+      "Female Harem",
+      "Urban",
+      "Tsundere",
+      "Prostitution",
+      "Large Breasts",
+      "Heterosexual",
+      "Anal Sex",
+      "Rape",
+      "Nakadashi",
+      "Public Sex",
+      "Threesome",
+      "Teacher",
+      "Fellatio",
+      "Cunnilingus",
+      "Virginity",
+      "Long Strip"
+    ],
     "serialization": [],
-    "sourceMaterial": "",
+    "sourceMaterial": "Original",
     "statistics": {
-      "score": 8.1,
-      "members": 1200
+      "score": 7.4,
+      "members": 8236,
+      "favourites": 419,
+      "scoredBy": 1122
     },
-    "publishStatus": "unknown",
-    "totalChapters": 0,
+    "publishStatus": "finished",
+    "totalChapters": 160,
     "currentChapter": 0,
     "readingStatus": "not_started",
     "rating": 0,
     "starred": false,
     "bookmarkUrl": null,
     "source": "manual",
-    "matched": false,
-    "latestKnownChapter": 0,
+    "matched": true,
+    "latestKnownChapter": 160,
     "latestSourceUrl": null,
     "hasNewChapter": false,
     "lastChecked": null,
-    "addedAt": "2026-12-19T06:31:03.056Z"
+    "addedAt": "2026-12-19T15:03:50.195Z"
   }
 ]

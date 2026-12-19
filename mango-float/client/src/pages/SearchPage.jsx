@@ -1,8 +1,14 @@
 // File: client/src/pages/SearchPage.jsx
-// Purpose: Searches MAL, lists results, and opens the editor to add a result or a manual entry.
+// Purpose: Searches all providers, lists ranked results, and opens the editor prefilled with the merged record or a blank manual entry.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { api } from '../api/client.js';
+import { usePersistentFlag } from '../hooks/usePersistentFlag.js';
+import {
+  addToLibraryKeys,
+  buildLibraryKeys,
+  isInLibrary,
+} from '../utils/libraryKeys.js';
 import SearchBar from '../components/SearchBar/SearchBar.jsx';
 import SearchResult from '../components/SearchResult/SearchResult.jsx';
 import MediaEditor from '../components/MediaEditor/MediaEditor.jsx';
@@ -21,45 +27,77 @@ const BLANK_MEDIA = {
   bookmarkUrl: null,
 };
 
+const METHOD_LABELS = {
+  ai: 'Ranked by AI',
+  exact: 'Exact title match',
+  similarity: 'Ranked by title similarity',
+  none: '',
+};
+
 export default function SearchPage() {
-  const [results, setResults] = useState(null);
+  const [response, setResponse] = useState(null);
   const [searching, setSearching] = useState(false);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
-  const [libraryIds, setLibraryIds] = useState(new Set());
+  const [libraryKeys, setLibraryKeys] = useState(new Set());
+  const [loadingId, setLoadingId] = useState('');
   const [draft, setDraft] = useState(null);
+  const [showAdult, setShowAdult] = usePersistentFlag('mangoFloat.showAdult', false);
+  const searchCounter = useRef(0);
 
   useEffect(() => {
     api
       .listMedia()
-      .then((items) =>
-        setLibraryIds(new Set(items.map((item) => item.malId).filter(Boolean)))
-      )
+      .then((items) => setLibraryKeys(buildLibraryKeys(items)))
       .catch((err) => setError(err.message));
   }, []);
 
   async function handleSearch(query) {
+    searchCounter.current += 1;
+    const ticket = searchCounter.current;
+
     setSearching(true);
     setError('');
     setNotice('');
 
     try {
-      setResults(await api.searchManga(query));
+      const data = await api.lookup(query);
+      if (ticket === searchCounter.current) setResponse(data);
     } catch (err) {
-      setResults(null);
+      if (ticket === searchCounter.current) {
+        setResponse(null);
+        setError(err.message);
+      }
+    } finally {
+      if (ticket === searchCounter.current) setSearching(false);
+    }
+  }
+
+  async function handleAdd(result) {
+    setLoadingId(result.id);
+    setError('');
+    setNotice('');
+
+    try {
+      const sources = result.sources.map(({ provider, providerId }) => ({ provider, providerId }));
+      const { fields, failed } = await api.lookupRecord(sources);
+
+      if (failed.length > 0) {
+        setNotice(`Some sources could not be loaded: ${failed.map((entry) => entry.provider).join(', ')}.`);
+      }
+
+      setDraft({ ...fields });
+    } catch (err) {
       setError(err.message);
     } finally {
-      setSearching(false);
+      setLoadingId('');
     }
   }
 
   async function handleCreate(fields) {
     const created = await api.createMedia({ ...draft, ...fields, source: 'manual' });
 
-    if (created.malId) {
-      setLibraryIds((current) => new Set(current).add(created.malId));
-    }
-
+    setLibraryKeys((current) => addToLibraryKeys(current, created));
     setNotice(`Added "${created.title}" to the library.`);
     setDraft(null);
   }
@@ -75,21 +113,46 @@ export default function SearchPage() {
         </button>
       </div>
 
+      <label className="search-page__toggle">
+        <input
+          type="checkbox"
+          checked={showAdult}
+          onChange={(event) => setShowAdult(event.target.checked)}
+        />
+        Show adult covers
+      </label>
+
       {error && <p className="search-page__message search-page__message--error">{error}</p>}
       {notice && <p className="search-page__message search-page__message--success">{notice}</p>}
 
-      {results && results.length === 0 && (
-        <p className="search-page__message">Not found on MAL. Use "Add manually" instead.</p>
+      {response && (
+        <p className="search-page__message">
+          {[METHOD_LABELS[response.method], `${response.results.length} result(s)`]
+            .filter(Boolean)
+            .join(' · ')}
+        </p>
       )}
 
-      {results && results.length > 0 && (
+      {response?.errors?.length > 0 && (
+        <p className="search-page__message search-page__message--error">
+          Unavailable: {response.errors.map((entry) => `${entry.provider} (${entry.message})`).join(', ')}
+        </p>
+      )}
+
+      {response && response.results.length === 0 && (
+        <p className="search-page__message">Not found on any source. Use "Add manually" instead.</p>
+      )}
+
+      {response && response.results.length > 0 && (
         <ul className="search-page__results">
-          {results.map((result) => (
+          {response.results.map((result) => (
             <SearchResult
-              key={result.malId}
+              key={result.id}
               result={result}
-              inLibrary={libraryIds.has(result.malId)}
-              onAdd={(item) => setDraft({ ...BLANK_MEDIA, ...item })}
+              inLibrary={isInLibrary(libraryKeys, result.sources)}
+              loading={loadingId === result.id}
+              showAdult={showAdult}
+              onAdd={handleAdd}
             />
           ))}
         </ul>

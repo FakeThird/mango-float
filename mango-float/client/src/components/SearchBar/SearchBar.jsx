@@ -1,10 +1,10 @@
 // File: client/src/components/SearchBar/SearchBar.jsx
-// Purpose: Text input with submit button; calls onSearch with the trimmed query (minimum 3 characters).
+// Purpose: Text input with submit button; calls onSearch with the trimmed query (minimum 2 characters).
 
 import { useState } from 'react';
 import './SearchBar.css';
 
-const MIN_QUERY_LENGTH = 3;
+const MIN_QUERY_LENGTH = 2;
 
 export default function SearchBar({ onSearch, disabled }) {
   const [query, setQuery] = useState('');
@@ -20,7 +20,7 @@ export default function SearchBar({ onSearch, disabled }) {
       <input
         className="search-bar__input"
         type="search"
-        placeholder="Search MyAnimeList (min. 3 characters)"
+        placeholder="Search all sources by title"
         value={query}
         minLength={MIN_QUERY_LENGTH}
         onChange={(event) => setQuery(event.target.value)}

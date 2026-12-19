@@ -2,6 +2,7 @@
 // Purpose: Page frame with the header, navigation links, and routed page content.
 
 import { NavLink, Outlet } from 'react-router-dom';
+import CreditsFooter from '../CreditsFooter/CreditsFooter.jsx';
 import './Layout.css';
 
 const LINKS = [
@@ -33,6 +34,7 @@ export default function Layout() {
       <main className="layout__main">
         <Outlet />
       </main>
+      <CreditsFooter />
     </div>
   );
 }
