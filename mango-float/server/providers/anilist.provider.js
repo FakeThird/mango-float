@@ -92,7 +92,7 @@ function mapMedia(media) {
     endDate: media.endDate,
     genres: media.genres,
     tags: (media.tags ?? []).filter((tag) => !tag.isMediaSpoiler).map((tag) => tag.name),
-    sourceMaterial: humanize(media.source),
+        sourceMaterial: media.source === 'OTHER' ? '' : humanize(media.source),
     statistics: {
       score: media.averageScore ? media.averageScore / 10 : 0,
       members: media.popularity,

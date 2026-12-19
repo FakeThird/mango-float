@@ -77,7 +77,7 @@ async function search(query, limit = 10) {
     body: JSON.stringify({ search: query, page: 1, perpage: limit }),
   });
 
-  return (body.results ?? []).map((result) => mapRecord(result.record));
+    return (body.results ?? []).slice(0, limit).map((result) => mapRecord(result.record));
 }
 
 async function details(id) {
