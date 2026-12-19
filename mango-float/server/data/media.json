@@ -1,11 +1,23 @@
 [
   {
-    "id": "16044a3b-8732-415d-85f8-2c58019cefc2",
     "malId": 121496,
+    "externalIds": {},
     "title": "Solo Leveling",
+    "otherTitles": [],
     "type": "manhwa",
+    "isAdult": false,
     "author": "Chugong, Sung-rak Jang, Disciples",
+    "staff": [],
     "coverUrl": "https://cdn.myanimelist.net/images/manga/3/222295l.jpg",
+    "synopsis": "",
+    "background": "",
+    "startDate": null,
+    "endDate": null,
+    "genres": [],
+    "tags": [],
+    "serialization": [],
+    "sourceMaterial": "",
+    "statistics": {},
     "publishStatus": "finished",
     "totalChapters": 201,
     "currentChapter": 201,
@@ -19,6 +31,52 @@
     "latestSourceUrl": null,
     "hasNewChapter": false,
     "lastChecked": null,
+    "id": "16044a3b-8732-415d-85f8-2c58019cefc2",
     "addedAt": "2026-12-19T05:12:42.930Z"
+  },
+  {
+    "id": "fa49d72c-b656-4fe7-9267-029b61d0546a",
+    "malId": null,
+    "externalIds": {},
+    "title": "Schema Test",
+    "otherTitles": [],
+    "type": "pornhwa",
+    "isAdult": true,
+    "author": "",
+    "staff": [
+      {
+        "name": "Test Author",
+        "role": "Story"
+      }
+    ],
+    "coverUrl": "",
+    "synopsis": "",
+    "background": "",
+    "startDate": "2020-05",
+    "endDate": null,
+    "genres": [
+      "Romance"
+    ],
+    "tags": [],
+    "serialization": [],
+    "sourceMaterial": "",
+    "statistics": {
+      "score": 8.1,
+      "members": 1200
+    },
+    "publishStatus": "unknown",
+    "totalChapters": 0,
+    "currentChapter": 0,
+    "readingStatus": "not_started",
+    "rating": 0,
+    "starred": false,
+    "bookmarkUrl": null,
+    "source": "manual",
+    "matched": false,
+    "latestKnownChapter": 0,
+    "latestSourceUrl": null,
+    "hasNewChapter": false,
+    "lastChecked": null,
+    "addedAt": "2026-12-19T06:31:03.056Z"
   }
 ]

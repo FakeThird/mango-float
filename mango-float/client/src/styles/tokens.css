@@ -27,4 +27,7 @@
 
   --color-overlay: rgba(74, 52, 24, 0.5);
   --card-min-width: 200px;
+
+  --blur-adult: 14px;
+  --modal-width: 560px;
 }

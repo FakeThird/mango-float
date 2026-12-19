@@ -1,0 +1,49 @@
+/* File: client/src/components/Modal/Modal.css
+   Purpose: Styles for the overlay dialog frame; values come from tokens.css. */
+
+.modal__overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3);
+  background: var(--color-overlay);
+}
+
+.modal__panel {
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  max-width: var(--modal-width);
+  max-height: 90vh;
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-2);
+  box-shadow: var(--shadow-1);
+}
+
+.modal__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.modal__title {
+  font-size: 1.1rem;
+}
+
+.modal__close {
+  padding: var(--space-1) var(--space-2);
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.modal__body {
+  padding: var(--space-4);
+  overflow-y: auto;
+}

@@ -1,0 +1,36 @@
+/* File: client/src/components/MediaDetails/MediaDetails.css
+   Purpose: Styles for the read-only details dialog content; values come from tokens.css. */
+
+.media-details {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.media-details h3 {
+  margin-bottom: var(--space-1);
+  font-size: 0.95rem;
+  color: var(--color-accent-strong);
+}
+
+.media-details__text {
+  white-space: pre-line;
+}
+
+.media-details__list {
+  display: grid;
+  gap: var(--space-2);
+}
+
+.media-details__row {
+  display: grid;
+  grid-template-columns: 9rem 1fr;
+  gap: var(--space-3);
+}
+
+.media-details__row dt {
+  color: var(--color-text-muted);
+}
+
+.media-details__row dd {
+  overflow-wrap: anywhere;
+}

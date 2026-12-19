@@ -1,10 +1,12 @@
 // File: client/src/pages/LibraryPage.jsx
-// Purpose: Loads saved media and handles track toggle, edit, and delete through the API client.
+// Purpose: Loads saved media; handles track toggle, details, edit, delete, and the adult-cover toggle.
 
 import { useEffect, useState } from 'react';
 import { api } from '../api/client.js';
+import { usePersistentFlag } from '../hooks/usePersistentFlag.js';
 import MediaGrid from '../components/MediaGrid/MediaGrid.jsx';
 import MediaEditor from '../components/MediaEditor/MediaEditor.jsx';
+import MediaDetails from '../components/MediaDetails/MediaDetails.jsx';
 import './LibraryPage.css';
 
 export default function LibraryPage() {
@@ -12,6 +14,8 @@ export default function LibraryPage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
+  const [viewing, setViewing] = useState(null);
+  const [showAdult, setShowAdult] = usePersistentFlag('mangoFloat.showAdult', false);
 
   useEffect(() => {
     api
@@ -55,14 +59,31 @@ export default function LibraryPage() {
 
   return (
     <section>
-      <h1>Library</h1>
+      <div className="library__toolbar">
+        <h1>Library</h1>
+        <label className="library__toggle">
+          <input
+            type="checkbox"
+            checked={showAdult}
+            onChange={(event) => setShowAdult(event.target.checked)}
+          />
+          Show adult covers
+        </label>
+      </div>
+
       {error && <p className="library__message library__message--error">{error}</p>}
+
       <MediaGrid
         items={media}
+        showAdult={showAdult}
         onToggleStar={handleToggleStar}
+        onDetails={setViewing}
         onEdit={setEditing}
         onDelete={handleDelete}
       />
+
+      {viewing && <MediaDetails media={viewing} onClose={() => setViewing(null)} />}
+
       {editing && (
         <MediaEditor media={editing} onSave={handleSave} onCancel={() => setEditing(null)} />
       )}

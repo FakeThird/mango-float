@@ -4,6 +4,7 @@
 import { promises as fs } from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { applyDefaults } from '../utils/mediaSchema.js';
 
 const DATA_FILE = path.join(
   path.dirname(fileURLToPath(import.meta.url)),
@@ -17,7 +18,7 @@ let writeQueue = Promise.resolve();
 async function readAll() {
   try {
     const raw = await fs.readFile(DATA_FILE, 'utf8');
-    return JSON.parse(raw);
+    return JSON.parse(raw).map(applyDefaults);
   } catch (error) {
     if (error.code === 'ENOENT') return [];
     throw error;

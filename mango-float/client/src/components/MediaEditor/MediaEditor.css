@@ -1,27 +1,16 @@
 /* File: client/src/components/MediaEditor/MediaEditor.css
-   Purpose: Styles for the editor modal, form layout, and actions; values come from tokens.css. */
-
-.media-editor__overlay {
-  position: fixed;
-  inset: 0;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: var(--space-3);
-  background: var(--color-overlay);
-  overflow-y: auto;
-}
+   Purpose: Styles for the editor form layout, fields, and actions; values come from tokens.css. */
 
 .media-editor {
   display: grid;
   gap: var(--space-3);
-  width: 100%;
-  max-width: 520px;
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2);
-  box-shadow: var(--shadow-1);
+}
+
+.media-editor__heading {
+  padding-bottom: var(--space-1);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.95rem;
+  color: var(--color-accent-strong);
 }
 
 .media-editor__row {
@@ -38,12 +27,25 @@
 }
 
 .media-editor__field input,
-.media-editor__field select {
+.media-editor__field select,
+.media-editor__field textarea {
   color: var(--color-text);
+}
+
+.media-editor__field textarea {
+  resize: vertical;
 }
 
 .media-editor__field .star-toggle {
   justify-self: start;
+}
+
+.media-editor__check {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.9rem;
+  color: var(--color-text-muted);
 }
 
 .media-editor__error {

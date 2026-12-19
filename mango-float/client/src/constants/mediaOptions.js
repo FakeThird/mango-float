@@ -15,6 +15,7 @@ export const TYPE_OPTIONS = [
   { value: 'webtoon', label: 'Webtoon' },
   { value: 'novel', label: 'Novel' },
   { value: 'other', label: 'Other' },
+  { value: 'pornhwa', label: 'Pornhwa' },
 ];
 
 export function labelFor(options, value) {
