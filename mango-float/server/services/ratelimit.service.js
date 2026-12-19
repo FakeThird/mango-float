@@ -1,11 +1,6 @@
 // File: server/services/ratelimit.service.js
 // Purpose: Serial task queues that throttle outgoing requests to configured limits; one queue per provider.
 
-const MAL_DEFAULT_LIMITS = [
-  { max: 3, windowMs: 1000 },
-  { max: 60, windowMs: 60000 },
-];
-
 const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
 
 export function createLimiter(limits) {
@@ -44,5 +39,3 @@ export function createLimiter(limits) {
     return run;
   };
 }
-
-export const schedule = createLimiter(MAL_DEFAULT_LIMITS);
