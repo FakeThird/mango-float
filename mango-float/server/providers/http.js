@@ -40,6 +40,14 @@ function retryWaitMs(response, attempt) {
   return Math.min(Math.max(fromHeader, BACKOFF_MS * attempt), MAX_RETRY_WAIT_MS);
 }
 
+async function discardBody(response) {
+  try {
+    await response.body?.cancel();
+  } catch {
+    /* body already closed */
+  }
+}
+
 export async function requestJson(provider, url, { method = 'GET', headers = {}, body } = {}) {
   const label = PROVIDERS[provider].label;
   const limiter = getLimiter(provider);
@@ -65,6 +73,13 @@ export async function requestJson(provider, url, { method = 'GET', headers = {},
     }
 
     if (response.ok) return response.json();
+
+    await discardBody(response);
+
+    if (shouldRetry(response.status) && attempt < MAX_ATTEMPTS) {
+      await sleep(retryWaitMs(response, attempt));
+      continue;
+    }
 
     if (shouldRetry(response.status) && attempt < MAX_ATTEMPTS) {
       await sleep(retryWaitMs(response, attempt));
