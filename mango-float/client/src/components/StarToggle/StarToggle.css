@@ -1,0 +1,14 @@
+/* File: client/src/components/StarToggle/StarToggle.css
+   Purpose: Styles for the track toggle in off and on states; values come from tokens.css. */
+
+.star-toggle {
+  padding: var(--space-1) var(--space-2);
+  font-size: 0.85rem;
+  color: var(--color-text-muted);
+}
+
+.star-toggle--on {
+  background: var(--color-accent);
+  border-color: var(--color-accent-strong);
+  color: var(--color-on-accent);
+}

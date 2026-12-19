@@ -24,4 +24,7 @@
   --radius-2: 16px;
   --shadow-1: 0 2px 8px rgba(74, 52, 24, 0.12);
   --font-base: system-ui, sans-serif;
+
+  --color-overlay: rgba(74, 52, 24, 0.5);
+  --card-min-width: 200px;
 }

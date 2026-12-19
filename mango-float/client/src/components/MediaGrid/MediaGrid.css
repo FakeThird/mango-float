@@ -1,0 +1,14 @@
+/* File: client/src/components/MediaGrid/MediaGrid.css
+   Purpose: Grid layout for media cards; values come from tokens.css. */
+
+.media-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.media-grid__empty {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+}

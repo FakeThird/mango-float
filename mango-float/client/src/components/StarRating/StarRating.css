@@ -1,0 +1,25 @@
+/* File: client/src/components/StarRating/StarRating.css
+   Purpose: Styles for the star rating buttons; values come from tokens.css. */
+
+.star-rating {
+  display: flex;
+  gap: var(--space-1);
+}
+
+.star-rating__star {
+  padding: 0;
+  border: none;
+  background: none;
+  font-size: 1.25rem;
+  line-height: 1;
+  color: var(--color-border);
+}
+
+.star-rating__star:hover {
+  background: none;
+  color: var(--color-accent-strong);
+}
+
+.star-rating__star--on {
+  color: var(--color-accent);
+}
