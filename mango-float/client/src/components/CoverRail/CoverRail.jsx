@@ -1,5 +1,5 @@
 // File: client/src/components/CoverRail/CoverRail.jsx
-// Purpose: Titled horizontal rail of fixed-size covers with scroll arrows and an empty state.
+// Purpose: Titled horizontal rail of fixed-size covers that open the chapter source, with scroll arrows, optional item actions, and an empty state.
 
 import { useRef } from 'react';
 import { Link } from 'react-router-dom';
@@ -8,12 +8,31 @@ import './CoverRail.css';
 
 const SCROLL_SHARE = 0.8;
 
-export default function CoverRail({ title, items, empty }) {
+function RailLink({ item, children }) {
+  const href = item.latestSourceUrl || item.bookmarkUrl;
+
+  if (href) {
+    return (
+      <a className="rail__link" href={href} target="_blank" rel="noopener noreferrer">
+        {children}
+      </a>
+    );
+  }
+
+  return (
+    <Link className="rail__link" to="/library">
+      {children}
+    </Link>
+  );
+}
+
+export default function CoverRail({ title, items, empty, busyId = '', onDetails, onMarkRead }) {
   const track = useRef(null);
 
   function scrollRail(direction) {
     const node = track.current;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
     node.scrollBy({
       left: direction * node.clientWidth * SCROLL_SHARE,
       behavior: reduced ? 'auto' : 'smooth',
@@ -42,23 +61,48 @@ export default function CoverRail({ title, items, empty }) {
         <ul className="rail__track" ref={track} tabIndex={0} aria-label={title}>
           {items.map((item) => (
             <li key={item.id} className="rail__item">
-                <Link className="rail__link" to="/library">
-                    <span className="rail__frame">
-                        <span className="rail__cover">
-                        {item.coverUrl ? (
-                            <img src={item.coverUrl} alt={item.title} loading="lazy" />
-                        ) : (
-                            <span className="rail__no-cover">No cover</span>
-                        )}
-                        {item.hasNewChapter && <span className="rail__new">New</span>}
-                        </span>
-                        <span className="rail__band">
-                        <span>Ch. {item.currentChapter}</span>
-                        {item.latestKnownChapter ? <span>Latest {item.latestKnownChapter}</span> : null}
-                        </span>
-                    </span>
-                    <span className="rail__name" title={item.title}>{item.title}</span>
-                </Link>
+              <RailLink item={item}>
+                <span className="rail__frame">
+                  <span className="rail__cover">
+                    {item.coverUrl ? (
+                      <img src={item.coverUrl} alt={item.title} loading="lazy" />
+                    ) : (
+                      <span className="rail__no-cover">No cover</span>
+                    )}
+                    {item.hasNewChapter && <span className="rail__new">New</span>}
+                  </span>
+                  <span className="rail__band">
+                    <span>Ch. {item.currentChapter}</span>
+                    {item.latestKnownChapter ? <span>Latest {item.latestKnownChapter}</span> : null}
+                  </span>
+                </span>
+                <span className="rail__name" title={item.title}>{item.title}</span>
+              </RailLink>
+
+              {(onDetails || onMarkRead) && (
+                <div className="rail__actions">
+                  {onDetails && (
+                    <button
+                      type="button"
+                      className="rail__action"
+                      disabled={busyId === item.id}
+                      onClick={() => onDetails(item)}
+                    >
+                      Details
+                    </button>
+                  )}
+                  {onMarkRead && item.hasNewChapter && (
+                    <button
+                      type="button"
+                      className="rail__action"
+                      disabled={busyId === item.id}
+                      onClick={() => onMarkRead(item)}
+                    >
+                      Mark read
+                    </button>
+                  )}
+                </div>
+              )}
             </li>
           ))}
         </ul>

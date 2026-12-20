@@ -16,6 +16,7 @@ export default function MediaCard({ media, showAdult, onToggleStar, onDetails, o
   const coverHidden = media.isAdult && !showAdult;
   const coverClass = coverHidden ? 'media-card__cover media-card__cover--hidden' : 'media-card__cover';
   const total = media.totalChapters;
+  const progressMax = total || media.latestKnownChapter;
   const chapterLabel = total
     ? `Ch. ${media.currentChapter} / ${total}`
     : `Ch. ${media.currentChapter}`;
@@ -55,8 +56,8 @@ export default function MediaCard({ media, showAdult, onToggleStar, onDetails, o
       </div>
       <ProgressBar
         variant="strip"
-        value={media.currentChapter}
-        max={total}
+        value={progressMax > 0 ? media.currentChapter : 0}
+        max={progressMax || 1}
         label={`Reading progress: ${chapterLabel}`}
       />
 

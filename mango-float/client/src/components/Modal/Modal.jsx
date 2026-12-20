@@ -29,9 +29,7 @@ export default function Modal({ title, onClose, children }) {
         <header className="modal__header">
           <h2 className="modal__title">{title}</h2>
           <button type="button" className="modal__close" aria-label="Close" onClick={onClose}>
-            <button type="button" className="modal__close" aria-label="Close" onClick={onClose}>
-              <Icon name="x" />
-            </button>
+            <Icon name="x" />
           </button>
         </header>
         <div className="modal__body">{children}</div>

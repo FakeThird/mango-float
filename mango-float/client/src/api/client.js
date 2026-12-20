@@ -23,10 +23,14 @@ async function request(path, options = {}) {
 
 export const api = {
   listMedia: () => request('/media'),
+  getMedia: (id) => request(`/media/${id}`),
   createMedia: (data) => request('/media', { method: 'POST', body: JSON.stringify(data) }),
   updateMedia: (id, data) => request(`/media/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteMedia: (id) => request(`/media/${id}`, { method: 'DELETE' }),
   lookup: (query) => request(`/lookup?q=${encodeURIComponent(query)}`),
   lookupRecord: (sources) =>
     request('/lookup/record', { method: 'POST', body: JSON.stringify({ sources }) }),
+  home: () => request('/home'),
+  runUpdateCheck: () => request('/updates/run', { method: 'POST', body: '{}' }),
+  updateStatus: () => request('/updates/status'),
 };

@@ -1,0 +1,22 @@
+/* File: client/src/components/NewChapterBanner/NewChapterBanner.css
+   Purpose: Minimal layout for the update status banner; values come from tokens.css. */
+
+.new-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-milk);
+  border-radius: var(--radius-2);
+  box-shadow: var(--shadow-1);
+}
+
+.new-banner__text {
+  color: var(--color-text-muted);
+}
+
+.new-banner__error {
+  color: var(--color-danger);
+}
