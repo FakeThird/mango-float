@@ -2,10 +2,15 @@
 // Purpose: Ordered AI model list used by the model rotator; the first entry is preferred.
 
 export const MODELS = [
-  'gemini-2.5-flash',
-  'gemini-2.5-flash-lite',
-  'gemini-2.5-pro',
-  'gemini-3-flash-preview',
   'gemma-4-26B',
   'gemma-4-31B',
+  'gemini-helium',
+  'gemini-4-hydrogen',
+  'gemini-3.8-flash',
+  'gemini-3.6-flash',
+  'gemini-3.5-flash-lite',
+  'gemini-3.1-flash-lite',
+  'gemini-3-flash-preview',
 ];
+
+export const supportsSearch = (model) => model.startsWith('gemini-');

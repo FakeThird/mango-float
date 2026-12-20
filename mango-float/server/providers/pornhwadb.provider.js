@@ -4,7 +4,7 @@
 import { env } from '../config/env.js';
 import { PROVIDERS } from '../config/providers.js';
 import { requestJson } from './http.js';
-import { makeCandidate } from './candidate.js';
+import { makeCandidate, toCount } from './candidate.js';
 
 const KEY = 'pornhwadb';
 const BASE_URL = PROVIDERS.pornhwadb.baseUrl;
@@ -111,10 +111,21 @@ async function details(id) {
   return mapSeries(body.data);
 }
 
+async function latestChapter(id) {
+  const params = new URLSearchParams({ fields: 'id,totalChapters' });
+
+  const body = await requestJson(KEY, `${BASE_URL}/pornhwa/${id}?${params}`, {
+    headers: authHeaders(),
+  });
+
+  return { chapter: toCount(body.data?.totalChapters), url: SITE_URL };
+}
+
 export const pornhwadb = {
   key: KEY,
   label: PROVIDERS.pornhwadb.label,
   enabled: () => Boolean(env.pornhwadbApiKey),
   search,
   details,
+  latestChapter,
 };

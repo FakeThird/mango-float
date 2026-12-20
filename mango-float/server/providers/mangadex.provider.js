@@ -120,10 +120,25 @@ async function details(id) {
   return mapManga(body.data, statistics);
 }
 
+async function latestChapter(id) {
+  const params = new URLSearchParams({ limit: '1' });
+  params.append('translatedLanguage[]', 'en');
+  params.append('order[chapter]', 'desc');
+  CONTENT_RATINGS.forEach((rating) => params.append('contentRating[]', rating));
+
+  const body = await requestJson(KEY, `${BASE_URL}/manga/${id}/feed?${params}`);
+
+  return {
+    chapter: toCount(body.data?.[0]?.attributes?.chapter),
+    url: `https://mangadex.org/title/${id}`,
+  };
+}
+
 export const mangadex = {
   key: KEY,
   label: PROVIDERS.mangadex.label,
   enabled: () => true,
   search,
   details,
+  latestChapter,
 };

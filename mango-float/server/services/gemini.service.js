@@ -37,7 +37,7 @@ function retryDelayMs(response, body, message) {
   return Number.isFinite(seconds) ? Math.ceil(seconds * 1000) : 0;
 }
 
-export async function generateText(model, prompt) {
+export async function generateText(model, prompt, { search = false } = {}) {
   if (!env.geminiApiKey) {
     throw new AiError('GEMINI_API_KEY is not set', { kind: 'auth', status: 401, model });
   }
@@ -50,6 +50,7 @@ export async function generateText(model, prompt) {
       headers: { 'Content-Type': 'application/json', 'x-goog-api-key': env.geminiApiKey },
       body: JSON.stringify({
         contents: [{ role: 'user', parts: [{ text: prompt }] }],
+        ...(search ? { tools: [{ google_search: {} }] } : {}),
         generationConfig: { temperature: 0 },
       }),
       signal: AbortSignal.timeout(TIMEOUT_MS),

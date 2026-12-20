@@ -179,18 +179,23 @@ function enforceAdult(fields) {
   return fields;
 }
 
+export function computeNewChapter(media) {
+  return Boolean(media.starred) && media.latestKnownChapter > media.currentChapter;
+}
+
 export function buildMedia(input) {
   const fields = enforceAdult({ ...createDefaults(), ...pickEditable(input) });
   const errors = findErrors(fields);
   if (errors.length) return { errors };
 
-  return {
-    media: {
-      id: randomUUID(),
-      ...fields,
-      addedAt: new Date().toISOString(),
-    },
+  const media = {
+    id: randomUUID(),
+    ...fields,
+    addedAt: new Date().toISOString(),
   };
+  media.hasNewChapter = computeNewChapter(media);
+
+  return { media };
 }
 
 export function buildUpdate(input) {

@@ -63,3 +63,14 @@ export async function searchAll(query, limit = PER_PROVIDER_LIMIT) {
 
   return { groups: groupCandidates(candidates), errors };
 }
+
+export function matchGroupsToMedia(groups, media) {
+  const target = {
+    title: media.title,
+    otherTitles: media.otherTitles ?? [],
+    type: media.type === 'novel' ? 'novel' : 'manga',
+    startDate: media.startDate ?? null,
+  };
+
+  return groups.filter((group) => group.members.some((member) => sameWork(member, target)));
+}

@@ -3,7 +3,7 @@
 
 import { PROVIDERS } from '../config/providers.js';
 import { requestJson } from './http.js';
-import { makeCandidate } from './candidate.js';
+import { makeCandidate, toCount } from './candidate.js';
 import { resolveType } from './typeRules.js';
 
 const KEY = 'mangaupdates';
@@ -85,10 +85,16 @@ async function details(id) {
   return mapRecord(body);
 }
 
+async function latestChapter(id) {
+  const body = await requestJson(KEY, `${BASE_URL}/series/${id}`);
+  return { chapter: toCount(body.latest_chapter), url: body.url ?? '' };
+}
+
 export const mangaupdates = {
   key: KEY,
   label: PROVIDERS.mangaupdates.label,
   enabled: () => true,
   search,
   details,
+  latestChapter,
 };
