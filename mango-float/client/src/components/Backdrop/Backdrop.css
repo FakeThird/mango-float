@@ -1,0 +1,57 @@
+/* File: client/src/components/Backdrop/Backdrop.css
+   Purpose: Flat cracker shapes that shift with page scroll; static where scroll timelines are unsupported. */
+
+.backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-background);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.backdrop__cracker {
+  position: absolute;
+  display: flex;
+  width: var(--cracker-width);
+  aspect-ratio: 2 / 1;
+  overflow: hidden;
+  border: 2px solid var(--color-graham);
+  border-radius: var(--radius-1);
+  background: var(--color-graham-light);
+  opacity: 0.55;
+}
+
+.backdrop__square {
+  flex: 1;
+  aspect-ratio: 1;
+  background-image:
+    radial-gradient(circle at 25% 25%, var(--color-graham) var(--cracker-hole), transparent calc(var(--cracker-hole) + 0.5px)),
+    radial-gradient(circle at 75% 75%, var(--color-graham) var(--cracker-hole), transparent calc(var(--cracker-hole) + 0.5px));
+  background-size: 40% 40%;
+}
+
+.backdrop__square + .backdrop__square {
+  border-left: 3px dotted var(--color-graham);
+}
+
+.backdrop__cracker--a { top: 8%; left: -4%; rotate: -12deg; --shift: -14vh; }
+.backdrop__cracker--b { top: 38%; right: -5%; rotate: 9deg; --shift: 18vh; }
+.backdrop__cracker--c { bottom: 6%; left: 14%; rotate: 6deg; --shift: -10vh; }
+.backdrop__cracker--d { top: 68%; right: 20%; rotate: -8deg; --shift: 12vh; }
+
+@supports (animation-timeline: scroll()) {
+  .backdrop__cracker {
+    animation: cracker-shift linear both;
+    animation-timeline: scroll(root);
+  }
+}
+
+@keyframes cracker-shift {
+  to { translate: 0 var(--shift); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .backdrop__cracker {
+    animation: none;
+  }
+}

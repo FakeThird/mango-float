@@ -12,6 +12,9 @@ import {
 import SearchBar from '../components/SearchBar/SearchBar.jsx';
 import SearchResult from '../components/SearchResult/SearchResult.jsx';
 import MediaEditor from '../components/MediaEditor/MediaEditor.jsx';
+import FloatLoader from '../components/FloatLoader/FloatLoader.jsx';
+import AdultToggle from '../components/AdultToggle/AdultToggle.jsx';
+import Icon from '../components/Icon/Icon.jsx';
 import './SearchPage.css';
 
 const BLANK_MEDIA = {
@@ -109,21 +112,15 @@ export default function SearchPage() {
       <div className="search-page__header">
         <SearchBar onSearch={handleSearch} disabled={searching} />
         <button type="button" onClick={() => setDraft(BLANK_MEDIA)}>
-          Add manually
+          <Icon name="plus" /> Add manually
         </button>
+        <AdultToggle checked={showAdult} onChange={setShowAdult} />
       </div>
-
-      <label className="search-page__toggle">
-        <input
-          type="checkbox"
-          checked={showAdult}
-          onChange={(event) => setShowAdult(event.target.checked)}
-        />
-        Show adult covers
-      </label>
 
       {error && <p className="search-page__message search-page__message--error">{error}</p>}
       {notice && <p className="search-page__message search-page__message--success">{notice}</p>}
+      {searching && <FloatLoader label="Asking five databases" />}
+      {loadingId && <FloatLoader label="Mixing the details" />}
 
       {response && (
         <p className="search-page__message">

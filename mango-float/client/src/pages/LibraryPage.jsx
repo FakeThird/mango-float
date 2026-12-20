@@ -7,6 +7,8 @@ import { usePersistentFlag } from '../hooks/usePersistentFlag.js';
 import MediaGrid from '../components/MediaGrid/MediaGrid.jsx';
 import MediaEditor from '../components/MediaEditor/MediaEditor.jsx';
 import MediaDetails from '../components/MediaDetails/MediaDetails.jsx';
+import SkeletonGrid from '../components/SkeletonGrid/SkeletonGrid.jsx';
+import AdultToggle from '../components/AdultToggle/AdultToggle.jsx';
 import './LibraryPage.css';
 
 export default function LibraryPage() {
@@ -55,20 +57,20 @@ export default function LibraryPage() {
     }
   }
 
-  if (loading) return <p className="library__message">Loading...</p>;
+  if (loading) {
+    return (
+      <section>
+        <h1>Library</h1>
+        <SkeletonGrid count={8} />
+      </section>
+    );
+  }
 
   return (
     <section>
       <div className="library__toolbar">
         <h1>Library</h1>
-        <label className="library__toggle">
-          <input
-            type="checkbox"
-            checked={showAdult}
-            onChange={(event) => setShowAdult(event.target.checked)}
-          />
-          Show adult covers
-        </label>
+        <AdultToggle checked={showAdult} onChange={setShowAdult} />
       </div>
 
       {error && <p className="library__message library__message--error">{error}</p>}

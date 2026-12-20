@@ -1,28 +1,46 @@
 /* File: client/src/components/SearchResult/SearchResult.css
-   Purpose: Styles for a lookup result row; values come from tokens.css. */
+   Purpose: Lookup result row with a 2x2 info area (shared subgrid rows), flat match tag, and full-height cover; values come from tokens.css. */
 
 .search-result {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-3);
+  display: grid;
+  grid-template-columns:
+    var(--result-cover-width)
+    minmax(0, 1.2fr)
+    minmax(0, 1fr)
+    auto;
+  grid-template-rows: auto auto;
+  column-gap: var(--space-3);
+  row-gap: var(--space-2);
+  align-items: stretch;
   padding: var(--space-3);
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
+  border: 2px solid var(--color-graham);
   border-radius: var(--radius-1);
+  transition: background var(--duration-fast) var(--ease-flow);
 }
+
+.search-result:hover {
+  background: var(--color-highlight);
+  border-color: var(--color-graham-dark);
+}
+
+/* Cover: spans both rows and takes the height set by the info columns */
 
 .search-result__cover-wrap {
   position: relative;
-  flex-shrink: 0;
-  width: 72px;
+  grid-row: span 2;
+  overflow: hidden;
+  background: var(--color-graham-light);
+  border: 2px solid var(--color-graham-dark);
+  border-radius: var(--radius-1);
 }
 
 .search-result__cover {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  aspect-ratio: 2 / 3;
+  height: 100%;
   object-fit: cover;
-  border-radius: var(--radius-1);
-  background: var(--color-surface-alt);
 }
 
 .search-result__cover--hidden {
@@ -33,8 +51,8 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
   color: var(--color-text-muted);
+  font-size: 0.75rem;
 }
 
 .search-result__adult {
@@ -44,45 +62,173 @@
   padding: var(--space-1);
   border-radius: var(--radius-1);
   background: var(--color-danger);
-  color: var(--color-surface);
+  color: var(--color-on-dark);
   font-size: 0.7rem;
   font-weight: 700;
 }
 
-.search-result__info {
-  flex: 1;
+/* Columns 1 and 2 share the same two rows, so row 2 (table, Found on) starts at one line */
+
+.search-result__col {
+  display: grid;
+  grid-row: span 2;
+  grid-template-rows: subgrid;
+  min-width: 0;
+}
+
+.search-result__col .fact-grid {
+  align-self: start;
+}
+
+.search-result__top {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Title and match tag share one row: the tag hugs the right, the title trails off */
+
+.search-result__heading {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
   min-width: 0;
 }
 
 .search-result__title {
-  font-size: 1rem;
+  flex: 1 1 0;
+  min-width: 0;
+  overflow: hidden;
+  font-size: 1.3rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
-.search-result__meta {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
+/* Match: a flat square-cornered tag, unlike the rounded outlined mango buttons */
+
+.search-result__match {
+  flex: 0 0 auto;
+  display: inline-flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-1);
+  background: var(--color-graham-dark);
+  color: var(--color-on-dark);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
 }
 
-.search-result__sources {
+.search-result__match strong {
+  color: var(--color-accent-soft);
+  font-size: 0.95rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.search-result__author {
   display: flex;
-  flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1);
-  margin-top: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+}
+
+.search-result__group {
+  display: grid;
+  align-content: start;
+  gap: var(--space-1);
+  justify-items: start;
+}
+
+.search-result__label {
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 0.7rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.search-result__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-1);
+  list-style: none;
+}
+
+.search-result__genre {
+  padding: 2px var(--space-2);
+  border: 2px solid var(--color-accent-deep);
+  border-radius: var(--radius-pill);
+  background: var(--color-highlight);
+  font-size: 0.75rem;
+  font-weight: 700;
 }
 
 .search-result__chip {
   padding: var(--space-1) var(--space-2);
-  border: 1px solid var(--color-border);
+  border: 1px solid var(--color-graham-dark);
   border-radius: var(--radius-1);
-  background: var(--color-surface-alt);
+  background: var(--color-graham-light);
   font-size: 0.75rem;
-  color: var(--color-text-muted);
 }
 
-.search-result__confidence {
-  margin-left: var(--space-2);
-  font-size: 0.85rem;
-  font-weight: 700;
-  color: var(--color-accent-strong);
+/* Column 3: only the action, centered across both rows */
+
+.search-result__side {
+  display: grid;
+  grid-row: span 2;
+  align-content: center;
+}
+
+.search-result__action {
+  justify-content: center;
+  padding: var(--space-2) var(--space-4);
+}
+
+.search-result__owned {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  border: 2px solid var(--color-graham-dark);
+  border-radius: var(--radius-pill);
+  background: var(--color-graham-light);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+/* Narrow screens: drop the shared rows; cover + column 1 on top, then column 2, then the action */
+
+@media (max-width: 900px) {
+  .search-result {
+    grid-template-columns: var(--result-cover-width) minmax(0, 1fr);
+    grid-template-rows: none;
+  }
+
+  .search-result__cover-wrap {
+    grid-row: auto;
+    min-height: calc(var(--result-cover-width) * 1.5);
+  }
+
+  .search-result__col,
+  .search-result__side {
+    grid-row: auto;
+    grid-template-rows: none;
+  }
+
+  .search-result__col {
+    gap: var(--space-2);
+  }
+
+  .search-result__col:nth-of-type(3),
+  .search-result__side {
+    grid-column: 1 / -1;
+  }
 }

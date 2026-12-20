@@ -1,0 +1,34 @@
+/* File: client/src/components/SkeletonGrid/SkeletonGrid.css
+   Purpose: Styles for the cream-shimmer placeholder cards; values come from tokens.css. */
+
+.skeleton-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.skeleton-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-1);
+}
+
+.skeleton-card__cover,
+.skeleton-card__line {
+  border-radius: var(--radius-1);
+  background: var(--color-graham-light);
+  animation: skeleton-pulse var(--duration-loader) ease-in-out infinite alternate;
+}
+
+.skeleton-card__cover { aspect-ratio: 2 / 3; }
+.skeleton-card__line { height: var(--space-3); }
+.skeleton-card__line--short { width: 60%; }
+
+@keyframes skeleton-pulse {
+  from { background-color: var(--color-graham-light); }
+  to { background-color: var(--color-milk); }
+}

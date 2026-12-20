@@ -8,9 +8,9 @@
 
 .media-editor__heading {
   padding-bottom: var(--space-1);
-  border-bottom: 1px solid var(--color-border);
-  font-size: 0.95rem;
-  color: var(--color-accent-strong);
+  border-bottom: 2px solid var(--color-graham);
+  color: var(--color-graham-dark);
+  font-size: 1rem;
 }
 
 .media-editor__row {
@@ -58,9 +58,8 @@
   gap: var(--space-2);
 }
 
-.media-editor__save {
-  background: var(--color-accent);
-  border-color: var(--color-accent-strong);
-  color: var(--color-on-accent);
-  font-weight: 700;
+@media (max-width: 480px) {
+  .media-editor__row {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

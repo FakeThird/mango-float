@@ -2,6 +2,7 @@
 // Purpose: Overlay dialog with a title bar; closes on Escape, close button, or overlay click.
 
 import { useEffect } from 'react';
+import Icon from '../Icon/Icon.jsx';
 import './Modal.css';
 
 export default function Modal({ title, onClose, children }) {
@@ -28,7 +29,9 @@ export default function Modal({ title, onClose, children }) {
         <header className="modal__header">
           <h2 className="modal__title">{title}</h2>
           <button type="button" className="modal__close" aria-label="Close" onClick={onClose}>
-            ×
+            <button type="button" className="modal__close" aria-label="Close" onClick={onClose}>
+              <Icon name="x" />
+            </button>
           </button>
         </header>
         <div className="modal__body">{children}</div>

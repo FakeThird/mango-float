@@ -1,10 +1,17 @@
 // File: client/src/components/SearchResult/SearchResult.jsx
-// Purpose: One ranked lookup result: merged preview, matching sources, confidence, and an add button.
+// Purpose: One ranked lookup result as a 2x2 info area: title/author over facts, genres over sources, plus an add action.
 
-import { TYPE_OPTIONS, labelFor } from '../../constants/mediaOptions.js';
+import FactGrid from '../FactGrid/FactGrid.jsx';
+import Icon from '../Icon/Icon.jsx';
+import {
+  PUBLISH_STATUS_OPTIONS,
+  TYPE_OPTIONS,
+  labelFor,
+} from '../../constants/mediaOptions.js';
 import './SearchResult.css';
 
 const MAX_GENRES = 4;
+const EMPTY = '–';
 
 export default function SearchResult({ result, inLibrary, loading, showAdult, onAdd }) {
   const { preview, sources, confidence } = result;
@@ -13,18 +20,16 @@ export default function SearchResult({ result, inLibrary, loading, showAdult, on
     ? 'search-result__cover search-result__cover--hidden'
     : 'search-result__cover';
 
-  const details = [
-    labelFor(TYPE_OPTIONS, preview.type),
-    preview.startDate ? preview.startDate.slice(0, 4) : '',
-    preview.publishStatus === 'unknown' ? '' : preview.publishStatus,
-    preview.totalChapters ? `${preview.totalChapters} chapters` : '',
-  ]
-    .filter(Boolean)
-    .join(' · ');
-
-  let buttonLabel = 'Add';
-  if (inLibrary) buttonLabel = 'In library';
-  else if (loading) buttonLabel = 'Loading...';
+  const hasStatus = preview.publishStatus && preview.publishStatus !== 'unknown';
+  const facts = [
+    { label: 'Type', value: labelFor(TYPE_OPTIONS, preview.type) },
+    { label: 'Year', value: preview.startDate ? preview.startDate.slice(0, 4) : EMPTY },
+    {
+      label: 'Status',
+      value: hasStatus ? labelFor(PUBLISH_STATUS_OPTIONS, preview.publishStatus) : EMPTY,
+    },
+    { label: 'Chapters', value: preview.totalChapters || EMPTY },
+  ];
 
   return (
     <li className="search-result">
@@ -42,29 +47,68 @@ export default function SearchResult({ result, inLibrary, loading, showAdult, on
         {preview.isAdult && <span className="search-result__adult">18+</span>}
       </div>
 
-      <div className="search-result__info">
-        <h3 className="search-result__title">{preview.title}</h3>
-        <p className="search-result__meta">{details}</p>
-        <p className="search-result__meta">{preview.author || 'Unknown author'}</p>
-        {preview.genres.length > 0 && (
-          <p className="search-result__meta">{preview.genres.slice(0, MAX_GENRES).join(', ')}</p>
+      <div className="search-result__col">
+        <div className="search-result__top">
+          <div className="search-result__heading">
+            <h3 className="search-result__title" title={preview.title}>
+              {preview.title}
+            </h3>
+            {confidence > 0 && (
+              <span className="search-result__match">
+                <strong>{Math.round(confidence * 100)}%</strong> match
+              </span>
+            )}
+          </div>
+          <p className="search-result__author">
+            <Icon name="user" /> {preview.author || 'Unknown author'}
+          </p>
+        </div>
+
+        <FactGrid facts={facts} columns={4} />
+      </div>
+
+      <div className="search-result__col">
+        {preview.genres.length > 0 ? (
+          <div className="search-result__group">
+            <span className="search-result__label">Genres</span>
+            <ul className="search-result__chips">
+              {preview.genres.slice(0, MAX_GENRES).map((genre) => (
+                <li key={genre} className="search-result__genre">{genre}</li>
+              ))}
+            </ul>
+          </div>
+        ) : (
+          <div aria-hidden="true" />
         )}
 
-        <div className="search-result__sources">
-          {sources.map((source) => (
-            <span key={source.provider} className="search-result__chip">
-              {source.label}
-            </span>
-          ))}
-          {confidence > 0 && (
-            <span className="search-result__confidence">{Math.round(confidence * 100)}% match</span>
-          )}
+        <div className="search-result__group">
+          <span className="search-result__label">Found on</span>
+          <ul className="search-result__chips">
+            {sources.map((source) => (
+              <li key={source.provider} className="search-result__chip">
+                {source.label}
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
 
-      <button type="button" disabled={inLibrary || loading} onClick={() => onAdd(result)}>
-        {buttonLabel}
-      </button>
+      <div className="search-result__side">
+        {inLibrary ? (
+          <span className="search-result__action search-result__owned">
+            <Icon name="check" /> In library
+          </span>
+        ) : (
+          <button
+            type="button"
+            className="search-result__action btn-primary"
+            disabled={loading}
+            onClick={() => onAdd(result)}
+          >
+            <Icon name="plus" /> {loading ? 'Loading...' : 'Add'}
+          </button>
+        )}
+      </div>
     </li>
   );
 }

@@ -18,6 +18,13 @@ export const TYPE_OPTIONS = [
   { value: 'pornhwa', label: 'Pornhwa' },
 ];
 
+export const PUBLISH_STATUS_OPTIONS = [
+  { value: 'publishing', label: 'Publishing' },
+  { value: 'finished', label: 'Finished' },
+  { value: 'hiatus', label: 'On hiatus' },
+  { value: 'unknown', label: 'Unknown' },
+];
+
 export function labelFor(options, value) {
   return options.find((option) => option.value === value)?.label ?? value;
 }

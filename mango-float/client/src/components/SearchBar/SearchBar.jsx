@@ -26,7 +26,7 @@ export default function SearchBar({ onSearch, disabled }) {
         onChange={(event) => setQuery(event.target.value)}
         required
       />
-      <button type="submit" className="search-bar__submit" disabled={disabled}>
+      <button type="submit" className="btn-primary" disabled={disabled}>
         {disabled ? 'Searching...' : 'Search'}
       </button>
     </form>

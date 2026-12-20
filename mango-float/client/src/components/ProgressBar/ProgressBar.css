@@ -1,0 +1,28 @@
+/* File: client/src/components/ProgressBar/ProgressBar.css
+   Purpose: Mango fill on a graham-dark track (4:1 contrast); pill and full-width strip variants. */
+
+.progress {
+  display: block;
+  width: 100%;
+  height: var(--progress-height);
+  overflow: hidden;
+  appearance: none;
+  border: none;
+  background: var(--color-graham-dark);
+}
+
+.progress--pill { border-radius: var(--radius-pill); }
+
+.progress--strip {
+  height: var(--progress-strip);
+  border-radius: 0;
+}
+
+.progress::-webkit-progress-bar { background: var(--color-graham-dark); }
+
+.progress::-webkit-progress-value {
+  background: var(--color-accent);
+  transition: width var(--duration-slow) var(--ease-flow);
+}
+
+.progress::-moz-progress-bar { background: var(--color-accent); }

@@ -1,0 +1,17 @@
+/* File: client/src/components/Icon/Icon.css
+   Purpose: Size and stroke for inline icons; values come from tokens.css. */
+
+.icon {
+  flex-shrink: 0;
+  width: var(--icon-size);
+  height: var(--icon-size);
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.icon--filled {
+  fill: currentColor;
+}

@@ -1,0 +1,98 @@
+/* File: client/src/components/SpotlightHero/SpotlightHero.css
+   Purpose: Solid graham hero panel; values come from tokens.css. */
+
+.spotlight {
+  display: grid;
+  grid-template-columns: var(--hero-cover-width) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: center;
+  padding: var(--space-4);
+  background: var(--color-graham-dark);
+  border: 2px solid var(--color-text);
+  border-radius: var(--radius-1);
+  box-shadow: var(--shadow-1);
+  color: var(--color-on-dark);
+}
+
+.spotlight__cover {
+  width: 100%;
+  aspect-ratio: 2 / 3;
+  object-fit: cover;
+  background: var(--color-graham-light);
+  border: 3px solid var(--color-graham);
+  border-radius: var(--radius-1);
+}
+
+.spotlight__cover--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+.spotlight__info {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.spotlight__kicker {
+  color: var(--color-accent-soft);
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.spotlight__title {
+  color: var(--color-on-dark);
+}
+
+.spotlight__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.spotlight__chip {
+  padding: var(--space-1) var(--space-3);
+  border-radius: var(--radius-pill);
+  background: var(--color-surface);
+  color: var(--color-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.spotlight__synopsis {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+}
+
+.spotlight__cta {
+  justify-self: start;
+  padding: var(--space-2) var(--space-4);
+  border: 2px solid var(--color-on-accent);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.spotlight__cta:hover {
+  background: var(--color-accent-soft);
+  color: var(--color-on-accent);
+}
+
+@media (max-width: 640px) {
+  .spotlight {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .spotlight__cover {
+    max-width: var(--hero-cover-width);
+  }
+}

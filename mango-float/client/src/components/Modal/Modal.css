@@ -4,12 +4,13 @@
 .modal__overlay {
   position: fixed;
   inset: 0;
-  z-index: 100;
+  z-index: var(--z-modal);
   display: flex;
   align-items: center;
   justify-content: center;
   padding: var(--space-3);
   background: var(--color-overlay);
+  animation: fade-in var(--duration-base) var(--ease-flow) backwards;
 }
 
 .modal__panel {
@@ -18,10 +19,12 @@
   width: 100%;
   max-width: var(--modal-width);
   max-height: 90vh;
+  overflow: hidden;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2);
-  box-shadow: var(--shadow-1);
+  border: 2px solid var(--color-graham-dark);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-2);
+  animation: pop-in var(--duration-base) var(--ease-flow) backwards;
 }
 
 .modal__header {
@@ -30,20 +33,27 @@
   justify-content: space-between;
   gap: var(--space-3);
   padding: var(--space-3) var(--space-4);
-  border-bottom: 1px solid var(--color-border);
+  background: var(--color-graham-light);
+  border-bottom: 2px solid var(--color-graham-dark);
 }
 
 .modal__title {
+  min-width: 0;
+  overflow: hidden;
   font-size: 1.1rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .modal__close {
-  padding: var(--space-1) var(--space-2);
-  font-size: 1.25rem;
-  line-height: 1;
+  flex-shrink: 0;
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
 }
 
 .modal__body {
+  min-height: 0;
   padding: var(--space-4);
   overflow-y: auto;
 }

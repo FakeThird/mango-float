@@ -1,0 +1,48 @@
+/* File: client/src/components/GuideCards/GuideCards.css
+   Purpose: Styles for the how-it-works cards; values come from tokens.css. */
+
+.guide__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(var(--card-min-width), 1fr));
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+.guide__card {
+  display: grid;
+  gap: var(--space-2);
+  align-content: start;
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-3);
+  box-shadow: var(--shadow-1);
+  transition: border-color var(--duration-base) var(--ease-flow);
+}
+
+.guide__card:hover {
+  border-color: var(--color-accent);
+}
+
+.guide__icon {
+  display: grid;
+  place-items: center;
+  width: var(--icon-tile);
+  height: var(--icon-tile);
+  border-radius: var(--radius-1);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 1.5rem;
+}
+
+.guide__card:hover .guide__icon {
+  animation: jelly var(--duration-base) var(--ease-bounce);
+}
+
+.guide__card h3 {
+  color: var(--color-graham-dark);
+}
+
+.guide__card p {
+  color: var(--color-text-muted);
+}

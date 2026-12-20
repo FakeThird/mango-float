@@ -28,3 +28,5 @@ client/*.njsproj
 client/*.sln
 client/*.sw?
 
+# Server Node.js
+server/data

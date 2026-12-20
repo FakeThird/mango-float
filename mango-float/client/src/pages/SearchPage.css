@@ -4,6 +4,7 @@
 .search-page__header {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: var(--space-2);
   margin-top: var(--space-3);
 }
@@ -26,12 +27,5 @@
   display: grid;
   gap: var(--space-2);
   margin-top: var(--space-3);
-}
-
-.search-page__toggle {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  margin-top: var(--space-3);
-  color: var(--color-text-muted);
+  animation: fade-in var(--duration-base) var(--ease-flow) backwards;
 }

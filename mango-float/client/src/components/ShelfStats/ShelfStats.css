@@ -1,0 +1,36 @@
+/* File: client/src/components/ShelfStats/ShelfStats.css
+   Purpose: Stiff graham stat tiles; values come from tokens.css. */
+
+.shelf-stats__grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.shelf-stats__tile {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-3) var(--space-2);
+  background: var(--color-graham-light);
+  border: 2px solid var(--color-graham);
+  border-radius: var(--radius-1);
+  text-align: center;
+  transition: background var(--duration-fast) var(--ease-flow);
+}
+
+.shelf-stats__tile:hover {
+  background: var(--color-highlight);
+}
+
+.shelf-stats__tile strong {
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+}
+
+.shelf-stats__tile span {
+  font-size: 0.8rem;
+  color: var(--color-text-muted);
+}

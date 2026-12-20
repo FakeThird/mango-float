@@ -2,6 +2,7 @@
 // Purpose: Toggle button marking media as starred, which includes it in the daily update check.
 
 import './StarToggle.css';
+import Icon from '../Icon/Icon.jsx';
 
 export default function StarToggle({ starred, onToggle }) {
   const className = starred ? 'star-toggle star-toggle--on' : 'star-toggle';
@@ -14,7 +15,8 @@ export default function StarToggle({ starred, onToggle }) {
       title={starred ? 'Checked daily for new chapters' : 'Not checked for new chapters'}
       onClick={onToggle}
     >
-      {starred ? '🔖 Tracking' : '🔖 Track'}
+    <Icon name="bookmark" filled={starred} />
+    {starred ? 'Tracking' : 'Track'}
     </button>
   );
 }

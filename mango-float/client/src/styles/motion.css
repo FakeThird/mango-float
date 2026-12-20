@@ -1,0 +1,32 @@
+/* File: client/src/styles/motion.css
+   Purpose: The few shared keyframes; everything else is a color change or a small lift. */
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes rise-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes pop-in {
+  from { opacity: 0; transform: scale(0.96); }
+  to { opacity: 1; transform: none; }
+}
+
+/* Fill mode "backwards" leaves no transform behind, so fixed modals are never trapped. */
+.page-enter {
+  animation: rise-in var(--duration-slow) var(--ease-flow) backwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

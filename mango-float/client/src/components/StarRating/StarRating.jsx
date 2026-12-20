@@ -2,6 +2,7 @@
 // Purpose: Editable 1-10 star rating; clicking the current value clears it to 0.
 
 import './StarRating.css';
+import Icon from '../Icon/Icon.jsx';
 
 const MAX_STARS = 10;
 
@@ -21,7 +22,7 @@ export default function StarRating({ value, onChange }) {
             aria-label={`${star} stars`}
             onClick={() => onChange(star === value ? 0 : star)}
           >
-            ★
+            <Icon name="star" filled={star <= value} />
           </button>
         );
       })}

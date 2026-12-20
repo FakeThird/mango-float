@@ -320,7 +320,7 @@ export default function MediaEditor({
           <button type="button" onClick={onCancel} disabled={saving}>
             Cancel
           </button>
-          <button type="submit" className="media-editor__save" disabled={saving}>
+          <button type="submit" className="btn-primary" disabled={saving}>
             {saving ? 'Saving...' : submitLabel}
           </button>
         </div>

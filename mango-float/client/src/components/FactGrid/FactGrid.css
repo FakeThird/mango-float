@@ -1,0 +1,52 @@
+/* File: client/src/components/FactGrid/FactGrid.css
+   Purpose: Grid of fact cells; the gap shows the graham frame color as dividing lines. Values come from tokens.css. */
+
+.fact-grid {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  overflow: hidden;
+  background: var(--color-graham);
+  border: 2px solid var(--color-graham);
+  border-radius: var(--radius-1);
+}
+
+.fact-grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.fact-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.fact-grid--split { grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); }
+
+.fact-grid__cell {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  padding: var(--space-1) var(--space-2);
+  background: var(--color-milk);
+}
+
+.fact-grid__cell dt {
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.fact-grid__cell dd {
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.fact-grid__cell .icon {
+  margin-right: var(--space-1);
+  vertical-align: -0.15em;
+  color: var(--color-accent-deep);
+}
+
+@media (max-width: 560px) {
+  .fact-grid--4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}

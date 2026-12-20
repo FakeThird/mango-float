@@ -8,8 +8,8 @@
 
 .media-details h3 {
   margin-bottom: var(--space-1);
-  font-size: 0.95rem;
-  color: var(--color-accent-strong);
+  color: var(--color-graham-dark);
+  font-size: 1rem;
 }
 
 .media-details__text {
@@ -23,14 +23,23 @@
 
 .media-details__row {
   display: grid;
-  grid-template-columns: 9rem 1fr;
+  grid-template-columns: 9rem minmax(0, 1fr);
   gap: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  border-radius: var(--radius-1);
 }
 
-.media-details__row dt {
-  color: var(--color-text-muted);
+.media-details__row:nth-child(odd) {
+  background: var(--color-milk);
 }
 
-.media-details__row dd {
-  overflow-wrap: anywhere;
+.media-details__row:hover {
+  background: var(--color-highlight);
+}
+
+@media (max-width: 480px) {
+  .media-details__row {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
 }

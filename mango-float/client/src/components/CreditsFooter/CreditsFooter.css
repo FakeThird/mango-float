@@ -1,13 +1,111 @@
 /* File: client/src/components/CreditsFooter/CreditsFooter.css
-   Purpose: Styles for the credits footer; values come from tokens.css. */
+   Purpose: Full-width graham-dark footer with a dotted cracker edge and provider credit tiles; values come from tokens.css. */
 
 .credits {
+  margin-top: var(--space-4);
+  background: var(--color-graham-dark);
+  border-top: var(--border-dots) dotted var(--color-accent);
+  color: var(--color-on-dark);
+}
+
+.credits :focus-visible {
+  outline-color: var(--color-accent-soft);
+}
+
+.credits__inner {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+  gap: var(--space-4);
+  align-items: start;
+  padding-block: var(--space-4);
+}
+
+.credits__brand {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  gap: var(--space-2) var(--space-3);
-  padding: var(--space-3) var(--space-4);
-  border-top: 1px solid var(--color-border);
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.credits__logo {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: var(--icon-tile);
+  height: var(--icon-tile);
+  border-radius: var(--radius-1);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 1.5rem;
+}
+
+.credits__name {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.credits__tagline {
+  color: var(--color-graham-light);
+  font-size: 0.9rem;
+}
+
+.credits__heading {
+  margin-bottom: var(--space-2);
+  color: var(--color-accent-soft);
   font-size: 0.85rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.credits__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  gap: var(--space-2);
+  list-style: none;
+}
+
+.credits__link {
+  display: grid;
+  gap: 2px;
+  height: 100%;
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 2px solid var(--color-graham);
+  border-radius: var(--radius-1);
+  color: var(--color-text);
+  text-decoration: none;
+  transition: background var(--duration-fast) var(--ease-flow);
+}
+
+.credits__link:hover {
+  background: var(--color-accent);
+  border-color: var(--color-on-accent);
+  color: var(--color-on-accent);
+}
+
+.credits__source {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+.credits__note {
   color: var(--color-text-muted);
+  font-size: 0.75rem;
+}
+
+.credits__link:hover .credits__note {
+  color: var(--color-on-accent);
+}
+
+.credits__legal {
+  padding-block: var(--space-3);
+  border-top: 2px solid var(--color-graham);
+  color: var(--color-graham-light);
+  font-size: 0.8rem;
+}
+
+@media (max-width: 720px) {
+  .credits__inner {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }

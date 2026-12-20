@@ -1,26 +1,41 @@
 /* File: client/src/components/MediaCard/MediaCard.css
-   Purpose: Styles for the media card layout, cover, badges, and actions; values come from tokens.css. */
+   Purpose: Graham-cracker card: stiff frame, chapter band, fixed title zone, equal height; values come from tokens.css. */
 
 .media-card {
   display: flex;
   flex-direction: column;
+  height: 100%;
   overflow: hidden;
   background: var(--color-surface);
-  border: 1px solid var(--color-border);
-  border-radius: var(--radius-2);
+  border: 2px solid var(--color-graham-dark);
+  border-radius: var(--radius-1);
   box-shadow: var(--shadow-1);
+  transition:
+    transform var(--duration-base) var(--ease-flow),
+    box-shadow var(--duration-base) var(--ease-flow);
+}
+
+.media-card:hover,
+.media-card:focus-within {
+  transform: translateY(-2px);
+  box-shadow: 0 0 0 3px var(--color-accent), var(--shadow-2);
 }
 
 .media-card__cover {
   position: relative;
   aspect-ratio: 2 / 3;
-  background: var(--color-surface-alt);
+  overflow: hidden;
+  background: var(--color-graham-light);
 }
 
 .media-card__cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.media-card__cover--hidden img {
+  filter: blur(var(--blur-adult));
 }
 
 .media-card__placeholder {
@@ -31,64 +46,104 @@
   color: var(--color-text-muted);
 }
 
-.media-card__new {
+.media-card__badge {
   position: absolute;
   top: var(--space-2);
-  left: var(--space-2);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-1);
-  background: var(--color-new);
-  color: var(--color-surface);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+.media-card__badge--new {
+  left: var(--space-2);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.media-card__badge--adult {
+  right: var(--space-2);
+  background: var(--color-danger);
+  color: var(--color-on-dark);
+}
+
+.media-card__band {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-graham);
+  border-top: 2px solid var(--color-graham-dark);
+  color: var(--color-on-accent);
+  font-family: var(--font-display);
   font-size: 0.8rem;
-  font-weight: 700;
+  font-weight: 600;
+}
+
+.media-card__type {
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.media-card__chapter {
+  white-space: nowrap;
 }
 
 .media-card__body {
   display: flex;
+  flex: 1;
   flex-direction: column;
-  gap: var(--space-1);
+  gap: var(--space-2);
   padding: var(--space-3);
 }
 
-.media-card__title {
-  font-size: 1rem;
+/* Fixed-height title zone: one- and two-line titles occupy the same space. */
+.media-card__title-zone {
+  display: flex;
+  align-items: center;
+  min-height: calc(var(--title-lines) * 1.3em);
+  font-size: 1.05rem;
   line-height: 1.3;
 }
 
-.media-card__meta {
-  font-size: 0.85rem;
-  color: var(--color-text-muted);
+.media-card__title {
+  display: -webkit-box;
+  overflow: hidden;
+  font-size: inherit;
+  line-height: inherit;
+  -webkit-line-clamp: var(--title-lines);
+  line-clamp: var(--title-lines);
+  -webkit-box-orient: vertical;
 }
 
-.media-card__rating {
-  font-weight: 700;
-  color: var(--color-accent-strong);
+.media-card__author {
+  overflow: hidden;
+  color: var(--color-text-muted);
+  font-size: 0.85rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.media-card__body .fact-grid {
+  margin-top: auto;
 }
 
 .media-card__actions {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
   gap: var(--space-2);
-  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border-top: 2px solid var(--color-border);
 }
 
 .media-card__actions button {
+  width: 100%;
   padding: var(--space-1) var(--space-2);
   font-size: 0.85rem;
 }
 
-.media-card__cover--hidden img {
-  filter: blur(var(--blur-adult));
-}
-
-.media-card__adult {
-  position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-1);
-  background: var(--color-danger);
-  color: var(--color-surface);
-  font-size: 0.8rem;
-  font-weight: 700;
+.media-card__actions .media-card__delete {
+  color: var(--color-danger);
 }

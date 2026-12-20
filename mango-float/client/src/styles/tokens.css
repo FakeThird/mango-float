@@ -1,33 +1,93 @@
+/* File: client/src/styles/tokens.css
+   Purpose: The only place design values are defined. Cream = soft, mango = highlight, graham = stiff. */
+
 :root {
-  /* whipped cream */
+  /* cream: soft surfaces */
   --color-bg: #FFF8E7;
   --color-surface: #FFFDF6;
-  /* ladyfinger / graham cracker */
-  --color-surface-alt: #F3E3C3;
-  --color-border: #E6CFA0;
-  --color-text: #4A3418;
-  --color-text-muted: #8A6B42;
-  /* ripe mango */
-  --color-accent: #FFB627;
-  --color-accent-strong: #F28C0F;
-  --color-on-accent: #3A2610;
-  /* states */
-  --color-new: #F76707;
-  --color-success: #7FA650;
-  --color-danger: #D9534F;
+  --color-milk: #FFF1CF;
 
+  /* graham: stiff structure */
+  --color-graham: #D9B27A;
+  --color-graham-light: #F1DDB8;
+  --color-graham-dark: #7A4E24;
+
+  /* mango: highlights */
+  --color-accent: #FFB627;
+  --color-accent-soft: #FFD66B;
+  --color-accent-deep: #C77700;
+  --color-highlight: #FFE9A8;
+  --color-on-accent: #3A2610;
+
+  /* text */
+  --color-text: #3A2610;
+  --color-text-muted: #6F5230;
+  --color-on-dark: #FFF8E7;
+  --color-link: #9A4A00;
+
+  /* lines and states */
+  --color-border: #E6CFA0;
+  --color-border-strong: #A67C3D;
+  --color-focus: #3A2610;
+  --color-success: #4F7A2A;
+  --color-danger: #B3261E;
+  --color-overlay: rgba(58, 38, 16, 0.55);
+
+  /* type */
+  --font-base: 'Nunito Variable', system-ui, sans-serif;
+  --font-display: 'Fredoka Variable', 'Nunito Variable', system-ui, sans-serif;
+
+  /* spacing and shape */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 16px;
   --space-4: 24px;
-  --radius-1: 8px;
-  --radius-2: 16px;
-  --shadow-1: 0 2px 8px rgba(74, 52, 24, 0.12);
-  --font-base: system-ui, sans-serif;
+  --radius-1: 6px;
+  --radius-2: 12px;
+  --radius-3: 24px;
+  --radius-pill: 999px;
+  --shadow-1: 0 2px 6px rgba(58, 38, 16, 0.14);
+  --shadow-2: 0 8px 20px rgba(58, 38, 16, 0.18);
 
-  --color-overlay: rgba(74, 52, 24, 0.5);
+  /* layout */
+  --page-width: 1100px;
+  --gutter: 24px;
+  --side-width: 280px;
   --card-min-width: 200px;
-
-  --blur-adult: 14px;
+  --hero-cover-width: 180px;
+  --rail-card-width: 150px;
+  --result-cover-width: 72px;
   --modal-width: 560px;
+  --control-size: 36px;
+  --icon-size: 1.1em;
+  --icon-tile: 48px;
+  --title-lines: 2;
+  --blur-adult: 14px;
+  --cracker-width: 18vmax;
+  --z-background: -1;
+  --z-nav: 50;
+  --z-modal: 100;
+
+  /* motion */
+  --ease-flow: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-bounce: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --duration-fast: 160ms;
+  --duration-base: 320ms;
+  --duration-slow: 560ms;
+  --duration-loader: 2.4s;
+  --stagger-step: 60ms;
+
+  /* progress bar */
+  --progress-height: 10px;
+  --progress-strip: 6px;
+
+  /* footer dots*/
+  --border-dots: 6px;
+
+  /* search result facts */
+  --result-cover-width: 80px;
+
+  /* cracker */
+  --cracker-width: 20vmax;
+  --cracker-hole: 3px;
 }

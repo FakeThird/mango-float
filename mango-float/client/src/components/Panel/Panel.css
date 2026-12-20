@@ -1,0 +1,21 @@
+/* File: client/src/components/Panel/Panel.css
+   Purpose: Graham frame with a title strip for side panels; values come from tokens.css. */
+
+.panel {
+  overflow: hidden;
+  background: var(--color-surface);
+  border: 2px solid var(--color-graham-dark);
+  border-radius: var(--radius-1);
+  box-shadow: var(--shadow-1);
+}
+
+.panel__title {
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-graham-light);
+  border-bottom: 2px solid var(--color-graham-dark);
+  font-size: 1rem;
+}
+
+.panel__body {
+  padding: var(--space-3);
+}
