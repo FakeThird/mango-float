@@ -1,12 +1,8 @@
 /* File: client/src/components/SpotlightHero/SpotlightHero.css
-   Purpose: Solid graham hero panel; values come from tokens.css. */
+   Purpose: Solid graham hero: cover plus a top-aligned info column whose last row is the pager dots; values come from tokens.css. */
 
 .spotlight {
-  display: grid;
-  grid-template-columns: var(--hero-cover-width) minmax(0, 1fr);
-  gap: var(--space-4);
-  align-items: center;
-  padding: var(--space-4);
+  overflow: hidden;
   background: var(--color-graham-dark);
   border: 2px solid var(--color-text);
   border-radius: var(--radius-1);
@@ -14,36 +10,151 @@
   color: var(--color-on-dark);
 }
 
+.spotlight__stage {
+  display: grid;
+  grid-template-columns: var(--hero-cover-width) minmax(0, 1fr);
+  gap: var(--space-4);
+  align-items: stretch;
+  padding: var(--space-4);
+}
+
+/* Only the cover and the text body slide; the pager and dots stay still */
+.spotlight__stage--next .spotlight__swap {
+  animation: slide-from-right var(--duration-slow) var(--ease-flow) backwards;
+}
+
+.spotlight__stage--prev .spotlight__swap {
+  animation: slide-from-left var(--duration-slow) var(--ease-flow) backwards;
+}
+
 .spotlight__cover {
-  width: 100%;
+  position: relative;
+  align-self: start;
   aspect-ratio: 2 / 3;
-  object-fit: cover;
+  overflow: hidden;
   background: var(--color-graham-light);
   border: 3px solid var(--color-graham);
   border-radius: var(--radius-1);
 }
 
-.spotlight__cover--empty {
+.spotlight__cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.spotlight__cover--hidden img {
+  filter: blur(var(--blur-adult));
+}
+
+.spotlight__no-cover {
   display: flex;
   align-items: center;
   justify-content: center;
+  height: 100%;
   color: var(--color-text-muted);
 }
 
+.spotlight__adult {
+  position: absolute;
+  top: var(--space-2);
+  right: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-1);
+  background: var(--color-danger);
+  color: var(--color-on-dark);
+  font-family: var(--font-display);
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Info column: header row, body, then dots pinned to the bottom */
+
 .spotlight__info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  min-width: 0;
+  min-height: 0;
+}
+
+.spotlight__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-height: var(--control-size);
+}
+
+.spotlight__kicker {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--color-accent-soft);
+  font-family: var(--font-display);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.spotlight__pager {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.spotlight__count {
+  margin-right: var(--space-1);
+  color: var(--color-graham-light);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+}
+
+/* Dark icons on cream buttons: the hero's cream text would make them invisible */
+.spotlight__pager button {
+  width: var(--control-size);
+  height: var(--control-size);
+  padding: 0;
+  border-color: var(--color-graham);
+  background: var(--color-surface);
+  color: var(--color-text);
+}
+
+.spotlight__pager button:hover {
+  background: var(--color-accent);
+  border-color: var(--color-on-accent);
+}
+
+.spotlight__body {
+  display: grid;
+  align-content: start;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+/* Title and chips on the left, the open button on the right of the same row */
+
+.spotlight__top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+.spotlight__heading {
   display: grid;
   gap: var(--space-2);
   min-width: 0;
 }
 
-.spotlight__kicker {
-  color: var(--color-accent-soft);
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-
 .spotlight__title {
+  min-width: 0;
+  overflow: hidden;
   color: var(--color-on-dark);
+  font-size: 1.75rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .spotlight__chips {
@@ -71,7 +182,10 @@
 }
 
 .spotlight__cta {
-  justify-self: start;
+  display: inline-flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--space-2);
   padding: var(--space-2) var(--space-4);
   border: 2px solid var(--color-on-accent);
   border-radius: var(--radius-pill);
@@ -85,14 +199,52 @@
 .spotlight__cta:hover {
   background: var(--color-accent-soft);
   color: var(--color-on-accent);
+  text-decoration: none;
+}
+
+.spotlight__dots {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  margin-top: auto;
+  list-style: none;
+}
+
+.spotlight__dot {
+  width: var(--pager-dot);
+  height: var(--pager-dot);
+  padding: 0;
+  border: 2px solid var(--color-on-dark);
+  border-radius: 50%;
+  background: transparent;
+}
+
+.spotlight__dot--on,
+.spotlight__dot--on:hover {
+  background: var(--color-accent);
+  border-color: var(--color-accent);
+}
+
+.spotlight__empty {
+  display: grid;
+  gap: var(--space-2);
+  justify-items: start;
+  padding: var(--space-4);
 }
 
 @media (max-width: 640px) {
-  .spotlight {
+  .spotlight__stage {
     grid-template-columns: minmax(0, 1fr);
   }
 
   .spotlight__cover {
-    max-width: var(--hero-cover-width);
+    width: var(--hero-cover-width);
+  }
+
+  .spotlight__top {
+    flex-direction: column;
+    align-items: flex-start;
   }
 }

@@ -1,0 +1,55 @@
+/* File: client/src/components/ChapterCheckTip/ChapterCheckTip.css
+   Purpose: Dark, low-emphasis tip strip with an outlined action; values come from tokens.css. */
+
+.chapter-tip {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  background: var(--color-text);
+  border-top: 2px solid var(--color-graham);
+  color: var(--color-graham-light);
+  font-size: 0.85rem;
+}
+
+.chapter-tip__row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.chapter-tip__icon {
+  display: grid;
+  place-items: center;
+  color: var(--color-accent-soft);
+  font-size: 1.1rem;
+}
+
+.chapter-tip__text {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.chapter-tip__text strong {
+  color: var(--color-on-dark);
+  font-family: var(--font-display);
+}
+
+.chapter-tip__button {
+  padding: var(--space-1) var(--space-3);
+  border-color: var(--color-graham);
+  background: transparent;
+  color: var(--color-on-dark);
+  font-size: 0.8rem;
+}
+
+.chapter-tip__button:hover {
+  background: var(--color-highlight);
+  border-color: var(--color-highlight);
+  color: var(--color-text);
+}
+
+.chapter-tip__error {
+  color: var(--color-accent-soft);
+  font-weight: 700;
+}

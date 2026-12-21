@@ -16,9 +16,18 @@
   to { opacity: 1; transform: none; }
 }
 
-/* Fill mode "backwards" leaves no transform behind, so fixed modals are never trapped. */
 .page-enter {
   animation: rise-in var(--duration-slow) var(--ease-flow) backwards;
+}
+
+@keyframes slide-from-right {
+  from { opacity: 0; transform: translateX(var(--slide-distance)); }
+  to { opacity: 1; transform: none; }
+}
+
+@keyframes slide-from-left {
+  from { opacity: 0; transform: translateX(calc(var(--slide-distance) * -1)); }
+  to { opacity: 1; transform: none; }
 }
 
 @media (prefers-reduced-motion: reduce) {

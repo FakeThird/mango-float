@@ -1,5 +1,5 @@
 /* File: client/src/components/CoverRail/CoverRail.css
-   Purpose: Fixed-size, scrollable cover rail with a visible scrollbar; values come from tokens.css. */
+   Purpose: Rail of framed covers with round corner actions and a plain two-line title; values come from tokens.css. */
 
 .rail {
   min-width: 0;
@@ -39,33 +39,53 @@
 }
 
 .rail__item {
+  position: relative;
+  isolation: isolate;
+  display: flex;
   flex: 0 0 var(--rail-card-width);
+  flex-direction: column;
+  gap: var(--space-2);
   min-width: 0;
   scroll-snap-align: start;
 }
 
-.rail__link {
-  display: grid;
-  gap: var(--space-1);
-  color: var(--color-text);
-  text-decoration: none;
+/* Frame: cover plus chapter band */
+
+.rail__frame {
+  overflow: hidden;
+  background: var(--color-graham-light);
+  border: 2px solid var(--color-graham-dark);
+  border-radius: var(--radius-1);
+  transition: box-shadow var(--duration-base) var(--ease-flow);
+}
+
+.rail__item:hover .rail__frame,
+.rail__item:focus-within .rail__frame {
+  box-shadow: 0 0 0 3px var(--color-accent);
 }
 
 .rail__cover {
   position: relative;
-  display: block;
   aspect-ratio: 2 / 3;
-}
-
-.rail__link:hover .rail__frame,
-.rail__link:focus-visible .rail__frame {
-  box-shadow: 0 0 0 3px var(--color-accent);
+  overflow: hidden;
 }
 
 .rail__cover img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+.rail__cover::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: var(--color-overlay-soft);
+  pointer-events: none;
+}
+
+.rail__cover--hidden img {
+  filter: blur(var(--blur-adult));
 }
 
 .rail__no-cover {
@@ -77,47 +97,28 @@
   font-size: 0.85rem;
 }
 
-.rail__new {
+.rail__new,
+.rail__adult {
   position: absolute;
   top: var(--space-2);
-  left: var(--space-2);
   padding: var(--space-1) var(--space-2);
   border-radius: var(--radius-1);
-  background: var(--color-accent);
-  color: var(--color-on-accent);
   font-family: var(--font-display);
   font-size: 0.75rem;
   font-weight: 600;
+  z-index: 1;
 }
 
-.rail__name {
-  display: -webkit-box;
-  min-height: calc(var(--title-lines) * 1.3em);
-  overflow: hidden;
-  font-family: var(--font-display);
-  font-weight: 500;
-  line-height: 1.3;
-  -webkit-line-clamp: var(--title-lines);
-  line-clamp: var(--title-lines);
-  -webkit-box-orient: vertical;
+.rail__new {
+  left: var(--space-2);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
 }
 
-.rail__empty {
-  margin-top: var(--space-3);
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border: 2px dashed var(--color-border-strong);
-  border-radius: var(--radius-1);
-  color: var(--color-text-muted);
-}
-
-.rail__frame {
-  display: block;
-  overflow: hidden;
-  background: var(--color-graham-light);
-  border: 2px solid var(--color-graham-dark);
-  border-radius: var(--radius-1);
-  transition: box-shadow var(--duration-base) var(--ease-flow);
+.rail__adult {
+  right: var(--space-2);
+  background: var(--color-danger);
+  color: var(--color-on-dark);
 }
 
 .rail__band {
@@ -133,4 +134,87 @@
   font-size: 0.75rem;
   font-weight: 600;
   white-space: nowrap;
+}
+
+.rail__actions {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  z-index: 1;
+  display: flex;
+  gap: var(--space-1);
+}
+
+.rail__action {
+  width: var(--rail-action);
+  height: var(--rail-action);
+  padding: 0;
+  border: 2px solid var(--color-text);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-2);
+  color: var(--color-text);
+  font-size: 1rem;
+}
+
+.rail__action:hover {
+  background: var(--color-highlight);
+}
+
+.rail__action.btn-primary {
+  background: var(--color-accent);
+  border-color: var(--color-on-accent);
+  color: var(--color-on-accent);
+}
+
+.rail__action.btn-primary:hover {
+  background: var(--color-accent-soft);
+}
+
+/* Title: plain text, two lines then an ellipsis; no padding, so no third line can show */
+
+.rail__link,
+.rail__link:visited,
+.rail__link:hover,
+.rail__link:focus-visible {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+.rail__link {
+  display: -webkit-box;
+  min-height: calc(var(--title-lines) * 1.3em);
+  overflow: hidden;
+  font-family: var(--font-display);
+  font-weight: 500;
+  line-height: 1.3;
+  -webkit-line-clamp: var(--title-lines);
+  line-clamp: var(--title-lines);
+  -webkit-box-orient: vertical;
+}
+
+/* Stretched link: the title's click area covers the whole card, under the action buttons */
+.rail__link::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.rail__link:focus-visible {
+  outline: none;
+}
+
+.rail__link:focus-visible::after {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
+  border-radius: var(--radius-1);
+}
+
+.rail__empty {
+  margin-top: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-1);
+  color: var(--color-text-muted);
 }

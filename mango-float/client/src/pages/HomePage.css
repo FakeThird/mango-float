@@ -1,5 +1,5 @@
 /* File: client/src/pages/HomePage.css
-   Purpose: Home layout; columns use minmax(0, 1fr) so rails scroll instead of stretching the grid. */
+   Purpose: Home layout; the side column matches the main column's height and scrolls if its panels are taller. */
 
 .home {
   display: grid;
@@ -13,6 +13,11 @@
 .home > :nth-child(2) { animation-delay: var(--stagger-step); }
 .home > :nth-child(3) { animation-delay: calc(var(--stagger-step) * 2); }
 
+.home__toolbar {
+  display: flex;
+  justify-content: flex-end;
+}
+
 .home__columns {
   display: grid;
   grid-template-columns: minmax(0, 1fr) var(--side-width);
@@ -24,6 +29,13 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   gap: var(--space-4);
+  align-content: start;
+}
+
+.home__side {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-3);
 }
 
 .home__error {
@@ -34,9 +46,4 @@
   .home__columns {
     grid-template-columns: minmax(0, 1fr);
   }
-}
-
-.home__side {
-  display: grid;
-  gap: var(--space-4);
 }

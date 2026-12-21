@@ -90,4 +90,12 @@
   /* cracker */
   --cracker-width: 20vmax;
   --cracker-hole: 3px;
+
+  /* carousel */
+  --pager-dot: 14px;
+  --slide-distance: 32px;
+
+  /* rail */
+  --rail-action: 32px;
+  --color-overlay-soft: rgba(58, 38, 16, 0.22);
 }
