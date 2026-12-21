@@ -1,5 +1,5 @@
 // File: server/services/candidateRanker.service.js
-// Purpose: Orders candidate groups by how well they match a search title; a unique exact match skips the AI, otherwise AI ranks with a similarity fallback.
+// Purpose: Orders candidate groups by how well they match a search title; a unique exact match skips the AI, otherwise AI ranks, with a similarity fallback that reports when the AI failed.
 
 import { generateJson, AiUnavailableError } from './modelRotator.service.js';
 import { bestSimilarity } from '../utils/titleMatch.js';
@@ -69,7 +69,7 @@ function applyOrder(shortlist, order) {
   return [...ranked, ...rest];
 }
 
-function byWritten(shortlist) {
+function bySimilarity(shortlist) {
   return shortlist.map((entry) => ({
     ...entry.group,
     confidence: Math.min(entry.score, FALLBACK_CAP),
@@ -77,7 +77,7 @@ function byWritten(shortlist) {
 }
 
 export async function rankGroups(query, groups, { useAi = true } = {}) {
-  if (groups.length === 0) return { groups: [], method: 'none' };
+  if (groups.length === 0) return { groups: [], method: 'none', aiFailed: false };
 
   const shortlist = groups
     .map((group) => ({ group, score: bestSimilarity(query, titlesOf(group)) }))
@@ -89,6 +89,7 @@ export async function rankGroups(query, groups, { useAi = true } = {}) {
   if (exact.length === 1) {
     return {
       method: 'exact',
+      aiFailed: false,
       groups: shortlist.map((entry) => ({
         ...entry.group,
         confidence: entry === exact[0] ? EXACT_CONFIDENCE : Math.min(entry.score, OTHER_CAP),
@@ -96,23 +97,30 @@ export async function rankGroups(query, groups, { useAi = true } = {}) {
     };
   }
 
+  let aiFailed = false;
+
   if (useAi) {
     try {
       const { data } = await generateJson(
-        buildPrompt(query, shortlist.map((entry) => entry.group))
+        buildPrompt(query, shortlist.map((entry) => entry.group)),
+        { maxWaitMs: 0 }
       );
 
       if (Array.isArray(data)) {
         return {
           method: 'ai',
+          aiFailed: false,
           groups: applyOrder(shortlist, readRanking(data, shortlist.length)),
         };
       }
+
+      aiFailed = true;
     } catch (error) {
       if (!(error instanceof AiUnavailableError)) throw error;
       console.warn(`[rank] AI unavailable, using similarity: ${error.message}`);
+      aiFailed = true;
     }
   }
 
-  return { method: 'similarity', groups: byWritten(shortlist) };
+  return { method: 'similarity', aiFailed, groups: bySimilarity(shortlist) };
 }

@@ -1,14 +1,22 @@
 // File: client/src/pages/LibraryPage.jsx
-// Purpose: Loads saved media; handles track toggle, details, edit, delete, and the adult-cover toggle.
+// Purpose: Loads saved media; handles search, filters, track toggle, details, edit, delete, and the adult-cover toggle.
 
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { api } from '../api/client.js';
 import { usePersistentFlag } from '../hooks/usePersistentFlag.js';
+import {
+  DEFAULT_LIBRARY_FILTER,
+  countActiveLibraryFilters,
+  filterLibrary,
+} from '../utils/libraryFilter.js';
 import MediaGrid from '../components/MediaGrid/MediaGrid.jsx';
 import MediaEditor from '../components/MediaEditor/MediaEditor.jsx';
 import MediaDetails from '../components/MediaDetails/MediaDetails.jsx';
 import SkeletonGrid from '../components/SkeletonGrid/SkeletonGrid.jsx';
 import AdultToggle from '../components/AdultToggle/AdultToggle.jsx';
+import SearchBar from '../components/SearchBar/SearchBar.jsx';
+import FilterMenu from '../components/FilterMenu/FilterMenu.jsx';
+import LibraryFilter from '../components/LibraryFilter/LibraryFilter.jsx';
 import './LibraryPage.css';
 
 export default function LibraryPage() {
@@ -17,6 +25,8 @@ export default function LibraryPage() {
   const [error, setError] = useState('');
   const [editing, setEditing] = useState(null);
   const [viewing, setViewing] = useState(null);
+  const [query, setQuery] = useState('');
+  const [filter, setFilter] = useState(DEFAULT_LIBRARY_FILTER);
   const [showAdult, setShowAdult] = usePersistentFlag('mangoFloat.showAdult', false);
 
   useEffect(() => {
@@ -26,6 +36,9 @@ export default function LibraryPage() {
       .catch((err) => setError(err.message))
       .finally(() => setLoading(false));
   }, []);
+
+  const shown = useMemo(() => filterLibrary(media, { query, filter }), [media, query, filter]);
+  const filtering = query !== '' || countActiveLibraryFilters(filter) > 0;
 
   async function patchMedia(id, fields) {
     const updated = await api.updateMedia(id, fields);
@@ -68,16 +81,37 @@ export default function LibraryPage() {
 
   return (
     <section>
-      <div className="library__toolbar">
+      <div className="library__heading">
         <h1>Library</h1>
+        <p className="library__count">
+          {filtering ? `${shown.length} of ${media.length}` : `${media.length} series`}
+        </p>
+      </div>
+
+      <div className="library__controls">
+        <SearchBar
+          onSearch={setQuery}
+          placeholder="Search your library"
+          minLength={1}
+          allowEmpty
+        />
+        <FilterMenu
+          activeCount={countActiveLibraryFilters(filter)}
+          onReset={() => setFilter(DEFAULT_LIBRARY_FILTER)}
+        >
+          <LibraryFilter filter={filter} onChange={setFilter} />
+        </FilterMenu>
         <AdultToggle checked={showAdult} onChange={setShowAdult} />
       </div>
 
       {error && <p className="library__message library__message--error">{error}</p>}
 
       <MediaGrid
-        items={media}
+        items={shown}
         showAdult={showAdult}
+        emptyMessage={
+          filtering && media.length > 0 ? 'Nothing matches your search or filters.' : undefined
+        }
         onToggleStar={handleToggleStar}
         onDetails={setViewing}
         onEdit={setEditing}

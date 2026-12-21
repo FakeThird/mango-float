@@ -4,6 +4,7 @@
 import { MODELS, supportsSearch } from '../config/models.js';
 import { generateText, AiError } from './gemini.service.js';
 import { extractJson } from '../utils/extractJson.js';
+import { env } from '../config/env.js';
 
 const PAUSE_MS = {
   quota: 60_000,
@@ -44,7 +45,12 @@ function msUntilAvailable(pool) {
   return Math.max(0, earliest - Date.now());
 }
 
-export async function generateWithRotation(prompt, { search = false } = {}) {
+export async function generateWithRotation(
+  prompt,
+  { search = false, maxWaitMs = MAX_WAIT_MS } = {}
+) {
+  if (!env.aiEnabled) throw new AiUnavailableError('AI is turned off (AI_ENABLED=false)');
+
   const pool = poolFor(search);
 
   if (pool.length === 0) throw new AiUnavailableError('No configured model supports web search');
@@ -55,7 +61,7 @@ export async function generateWithRotation(prompt, { search = false } = {}) {
     if (!model) {
       const wait = msUntilAvailable(pool);
 
-      if (wait > MAX_WAIT_MS) {
+      if (wait > maxWaitMs) {
         throw new AiUnavailableError(
           `All AI models are paused for another ${Math.ceil(wait / 1000)} seconds`
         );

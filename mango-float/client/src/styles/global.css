@@ -116,3 +116,13 @@ textarea {
   border-radius: var(--radius-2);
   background: var(--color-surface);
 }
+
+input[type='checkbox'],
+input[type='radio'] {
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  padding: 0;
+  accent-color: var(--color-graham-dark);
+  cursor: pointer;
+}

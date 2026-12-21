@@ -22,9 +22,7 @@ export default function Layout() {
       <header className="layout__header">
         <div className="layout__bar container">
           <span className="layout__brand">
-            <span className="layout__logo">
-              <Icon name="layers" />
-            </span>
+            <img className="layout__logo" src="/MangoFloat.svg" alt="" />
             Mango Float
           </span>
           <nav className="layout__nav" aria-label="Main">

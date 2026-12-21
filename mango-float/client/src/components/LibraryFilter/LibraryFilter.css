@@ -1,0 +1,49 @@
+/* File: client/src/components/LibraryFilter/LibraryFilter.css
+   Purpose: Two-column option groups with highlighted rows for the library filter; values come from tokens.css. */
+
+.library-filter {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.library-filter__group {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--space-1);
+  min-width: 0;
+  border: none;
+}
+
+.library-filter__group legend {
+  grid-column: 1 / -1;
+  width: 100%;
+  margin-bottom: var(--space-1);
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid var(--color-graham);
+  color: var(--color-graham-dark);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.library-filter__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-1);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background var(--duration-fast) var(--ease-flow);
+}
+
+.library-filter__option:hover {
+  background: var(--color-milk);
+}
+
+.library-filter__option:has(input:checked) {
+  background: var(--color-highlight);
+  font-weight: 700;
+}

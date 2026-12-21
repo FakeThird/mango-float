@@ -1,7 +1,18 @@
 /* File: client/src/pages/SearchPage.css
-   Purpose: Styles for the Search page header, messages, and results list; values come from tokens.css. */
+   Purpose: Search heading, controls row, notices, result count, and results list; values come from tokens.css. */
 
-.search-page__header {
+.search-page__heading {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-bottom: var(--space-3);
+  border-bottom: 2px solid var(--color-graham);
+}
+
+.search-page__controls {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -10,22 +21,48 @@
 }
 
 .search-page__message {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
   margin-top: var(--space-3);
+  padding: var(--space-2) var(--space-3);
+  background: var(--color-surface);
+  border: 2px solid var(--color-graham);
+  border-radius: var(--radius-1);
   color: var(--color-text-muted);
 }
 
 .search-page__message--error {
+  border-color: var(--color-danger);
   color: var(--color-danger);
 }
 
 .search-page__message--success {
+  border-color: var(--color-success);
   color: var(--color-success);
 }
 
+.search-page__message button {
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.85rem;
+}
+
+/* Result count and ranking method: a quiet label, not a notice */
+.search-page__meta {
+  margin-top: var(--space-3);
+  color: var(--color-text-muted);
+  font-family: var(--font-display);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 .search-page__results {
-  list-style: none;
   display: grid;
   gap: var(--space-2);
-  margin-top: var(--space-3);
+  margin-top: var(--space-2);
+  list-style: none;
   animation: fade-in var(--duration-base) var(--ease-flow) backwards;
 }

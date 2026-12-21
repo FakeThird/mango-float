@@ -1,18 +1,34 @@
 // File: client/src/components/SearchBar/SearchBar.jsx
-// Purpose: Text input with submit button; calls onSearch with the trimmed query (minimum 2 characters).
+// Purpose: Text input with a submit button; calls onSearch with the trimmed query. Configurable for provider search and library search.
 
 import { useState } from 'react';
+import Icon from '../Icon/Icon.jsx';
 import './SearchBar.css';
 
-const MIN_QUERY_LENGTH = 2;
-
-export default function SearchBar({ onSearch, disabled }) {
+export default function SearchBar({
+  onSearch,
+  busy = false,
+  disabled = false,
+  placeholder = 'Search all sources by title',
+  label = 'Search',
+  busyLabel = 'Searching...',
+  minLength = 2,
+  allowEmpty = false,
+}) {
   const [query, setQuery] = useState('');
 
   function handleSubmit(event) {
     event.preventDefault();
     const trimmed = query.trim();
-    if (trimmed.length >= MIN_QUERY_LENGTH) onSearch(trimmed);
+
+    if (trimmed.length >= minLength || (allowEmpty && trimmed.length === 0)) {
+      onSearch(trimmed);
+    }
+  }
+
+  function handleChange(event) {
+    setQuery(event.target.value);
+    if (allowEmpty && event.target.value.trim() === '') onSearch('');
   }
 
   return (
@@ -20,14 +36,16 @@ export default function SearchBar({ onSearch, disabled }) {
       <input
         className="search-bar__input"
         type="search"
-        placeholder="Search all sources by title"
+        placeholder={placeholder}
+        aria-label={placeholder}
         value={query}
-        minLength={MIN_QUERY_LENGTH}
-        onChange={(event) => setQuery(event.target.value)}
-        required
+        minLength={allowEmpty ? undefined : minLength}
+        required={!allowEmpty}
+        onChange={handleChange}
       />
-      <button type="submit" className="btn-primary" disabled={disabled}>
-        {disabled ? 'Searching...' : 'Search'}
+      <button type="submit" className="btn-primary" disabled={busy || disabled}>
+        <Icon name="search" />
+        {busy ? busyLabel : label}
       </button>
     </form>
   );

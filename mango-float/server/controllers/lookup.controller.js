@@ -1,10 +1,10 @@
 // File: server/controllers/lookup.controller.js
-// Purpose: Handles multi-provider lookup requests: ranked search results and merged full records.
+// Purpose: Handles multi-provider lookup requests: search results (smart or raw, optionally limited to chosen providers) and merged full records.
 
 import { ProviderError } from '../providers/http.js';
 import { runLookup } from '../services/lookup.service.js';
 import { buildRecord } from '../services/recordBuilder.service.js';
-import { parseSources } from '../utils/sourceList.js';
+import { parseProviderKeys, parseSources } from '../utils/sourceList.js';
 
 const MIN_QUERY_LENGTH = 2;
 
@@ -16,7 +16,16 @@ export async function lookup(req, res, next) {
       return res.status(400).json({ error: `Query "q" must be at least ${MIN_QUERY_LENGTH} characters` });
     }
 
-    res.json(await runLookup(query, { useAi: req.query.ai !== 'false' }));
+    const providers = parseProviderKeys(req.query.providers);
+    if (providers.error) return res.status(400).json({ error: providers.error });
+
+    res.json(
+      await runLookup(query, {
+        useAi: req.query.ai !== 'false',
+        raw: req.query.mode === 'raw',
+        providers: providers.keys,
+      })
+    );
   } catch (error) {
     next(error);
   }

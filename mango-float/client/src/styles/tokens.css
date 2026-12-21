@@ -98,4 +98,14 @@
   /* rail */
   --rail-action: 32px;
   --color-overlay-soft: rgba(58, 38, 16, 0.22);
+
+  /* form fields */
+  --field-height: 44px;
+
+  /* logo */
+  --logo-size: 40px;
+
+  /* filter menu */
+  --menu-width: 18rem;
+  --menu-max-height: 70vh;
 }

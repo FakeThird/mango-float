@@ -1,13 +1,20 @@
 /* File: client/src/components/SearchBar/SearchBar.css
-   Purpose: Styles for the search input row; values come from tokens.css. */
+   Purpose: Search input row that wraps cleanly and matches the other controls' height; values come from tokens.css. */
 
 .search-bar {
   display: flex;
-  flex: 1;
+  flex: 1 1 16rem;
   gap: var(--space-2);
-  min-width: min(260px, 100%)
+  min-width: 0;
 }
 
 .search-bar__input {
   flex: 1;
+  min-width: 0;
+  height: var(--field-height);
+}
+
+.search-bar .btn-primary {
+  flex-shrink: 0;
+  height: var(--field-height);
 }

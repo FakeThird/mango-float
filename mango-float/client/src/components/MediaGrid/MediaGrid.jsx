@@ -4,9 +4,17 @@
 import MediaCard from '../MediaCard/MediaCard.jsx';
 import './MediaGrid.css';
 
-export default function MediaGrid({ items, showAdult, onToggleStar, onDetails, onEdit, onDelete }) {
+export default function MediaGrid({
+  items,
+  showAdult,
+  emptyMessage = 'No media saved yet.',
+  onToggleStar,
+  onDetails,
+  onEdit,
+  onDelete,
+}) {
   if (items.length === 0) {
-    return <p className="media-grid__empty">No media saved yet.</p>;
+    return <p className="media-grid__empty">{emptyMessage}</p>;
   }
 
   return (

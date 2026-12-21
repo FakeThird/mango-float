@@ -1,7 +1,6 @@
 // File: client/src/components/CreditsFooter/CreditsFooter.jsx
 // Purpose: Graham-band footer with the brand and linked credits for each metadata provider, as their terms require.
 
-import Icon from '../Icon/Icon.jsx';
 import './CreditsFooter.css';
 
 const CREDITS = [
@@ -18,8 +17,8 @@ export default function CreditsFooter() {
       <div className="credits__inner container">
         <div className="credits__brand">
           <span className="credits__logo">
-            <Icon name="layers" />
-          </span>
+          <img src="/MangoFloat.svg" alt="" />
+        </span>
           <div>
             <p className="credits__name">Mango Float</p>
             <p className="credits__tagline">Every chapter, one layer at a time.</p>

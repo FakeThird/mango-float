@@ -1,0 +1,74 @@
+/* File: client/src/components/FilterMenu/FilterMenu.css
+   Purpose: Filter button, count chip, and graham-framed dropdown panel; values come from tokens.css. */
+
+.filter-menu {
+  position: relative;
+}
+
+.filter-menu__button {
+  height: var(--field-height);
+}
+
+.filter-menu__button[aria-expanded='true'] {
+  background: var(--color-highlight);
+  border-color: var(--color-text);
+}
+
+.filter-menu__count {
+  display: grid;
+  place-items: center;
+  min-width: 1.5em;
+  height: 1.5em;
+  padding: 0 var(--space-1);
+  border-radius: var(--radius-pill);
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.filter-menu__panel {
+  position: absolute;
+  top: 100%;
+  right: 0;
+  z-index: var(--z-nav);
+  display: grid;
+  gap: var(--space-3);
+  width: var(--menu-width);
+  max-width: calc(100vw - 2 * var(--gutter));
+  max-height: var(--menu-max-height);
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  overflow-y: auto;
+  background: var(--color-surface);
+  border: 2px solid var(--color-graham-dark);
+  border-radius: var(--radius-1);
+  box-shadow: var(--shadow-2);
+  transform-origin: top right;
+  animation: pop-in var(--duration-base) var(--ease-flow) backwards;
+}
+
+.filter-menu__footer {
+  padding-top: var(--space-3);
+  border-top: 2px solid var(--color-border);
+}
+
+.filter-menu__reset {
+  width: 100%;
+  padding: var(--space-1) var(--space-3);
+  font-size: 0.9rem;
+}
+
+/* Phones: the panel spans the controls row instead of hanging off the button */
+@media (max-width: 560px) {
+  .filter-menu {
+    position: static;
+  }
+
+  .filter-menu__panel {
+    right: 0;
+    left: 0;
+    width: auto;
+    max-width: none;
+  }
+}

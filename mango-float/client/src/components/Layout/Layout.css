@@ -36,13 +36,9 @@
 }
 
 .layout__logo {
-  display: grid;
-  place-items: center;
-  width: var(--control-size);
-  height: var(--control-size);
-  border-radius: var(--radius-1);
-  background: var(--color-graham-dark);
-  color: var(--color-accent-soft);
+  width: var(--logo-size);
+  height: var(--logo-size);
+  object-fit: contain;
 }
 
 .layout__nav {

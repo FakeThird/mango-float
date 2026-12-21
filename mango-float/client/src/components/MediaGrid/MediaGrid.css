@@ -12,5 +12,9 @@
 
 .media-grid__empty {
   margin-top: var(--space-3);
+  padding: var(--space-4);
+  background: var(--color-surface);
+  border: 2px dashed var(--color-border-strong);
+  border-radius: var(--radius-1);
   color: var(--color-text-muted);
 }

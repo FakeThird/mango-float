@@ -12,4 +12,5 @@ export const env = {
   pornhwadbApiKey: process.env.PORNHWADB_API_KEY || '',
   userAgent: process.env.APP_USER_AGENT || 'MangoFloat/1.0 (personal project)',
   checkCron: process.env.CHECK_CRON || '0 8 * * *',
+  aiEnabled: process.env.AI_ENABLED !== 'false',
 };

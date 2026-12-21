@@ -19,7 +19,7 @@ async function request(path, options = {}) {
   }
 
   return body;
-}
+} 
 
 export const api = {
   listMedia: () => request('/media'),
@@ -27,7 +27,12 @@ export const api = {
   createMedia: (data) => request('/media', { method: 'POST', body: JSON.stringify(data) }),
   updateMedia: (id, data) => request(`/media/${id}`, { method: 'PUT', body: JSON.stringify(data) }),
   deleteMedia: (id) => request(`/media/${id}`, { method: 'DELETE' }),
-  lookup: (query) => request(`/lookup?q=${encodeURIComponent(query)}`),
+  lookup: (query, { providers, raw = false } = {}) => {
+    const params = new URLSearchParams({ q: query });
+    if (providers?.length) params.set('providers', providers.join(','));
+    if (raw) params.set('mode', 'raw');
+    return request(`/lookup?${params}`);
+  },
   lookupRecord: (sources) =>
     request('/lookup/record', { method: 'POST', body: JSON.stringify({ sources }) }),
   home: () => request('/home'),

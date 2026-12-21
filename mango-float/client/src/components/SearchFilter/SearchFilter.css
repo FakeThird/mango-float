@@ -1,0 +1,53 @@
+/* File: client/src/components/SearchFilter/SearchFilter.css
+   Purpose: Option groups with highlighted rows for the search filter; values come from tokens.css. */
+
+.search-filter {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.search-filter__group {
+  display: grid;
+  gap: var(--space-1);
+  min-width: 0;
+  border: none;
+}
+
+.search-filter__group legend {
+  width: 100%;
+  margin-bottom: var(--space-1);
+  padding-bottom: var(--space-1);
+  border-bottom: 2px solid var(--color-graham);
+  color: var(--color-graham-dark);
+  font-family: var(--font-display);
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.search-filter__option {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-1) var(--space-2);
+  border-radius: var(--radius-1);
+  cursor: pointer;
+  font-size: 0.9rem;
+  transition: background var(--duration-fast) var(--ease-flow);
+}
+
+.search-filter__option:hover {
+  background: var(--color-milk);
+}
+
+.search-filter__option:has(input:checked) {
+  background: var(--color-highlight);
+  font-weight: 700;
+}
+
+.search-filter__hint {
+  padding-inline: var(--space-2);
+  color: var(--color-text-muted);
+  font-size: 0.8rem;
+}

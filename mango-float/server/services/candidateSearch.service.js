@@ -43,8 +43,8 @@ function groupCandidates(candidates) {
   }));
 }
 
-export async function searchAll(query, limit = PER_PROVIDER_LIMIT) {
-  const active = enabledProviders();
+async function collect(query, limit, only) {
+  const active = enabledProviders().filter((provider) => !only || only.includes(provider.key));
   const settled = await Promise.allSettled(active.map((provider) => provider.search(query, limit)));
 
   const candidates = [];
@@ -61,6 +61,15 @@ export async function searchAll(query, limit = PER_PROVIDER_LIMIT) {
     }
   });
 
+  return { candidates, errors };
+}
+
+export async function searchRaw(query, limit = PER_PROVIDER_LIMIT, only) {
+  return collect(query, limit, only);
+}
+
+export async function searchAll(query, limit = PER_PROVIDER_LIMIT, only) {
+  const { candidates, errors } = await collect(query, limit, only);
   return { groups: groupCandidates(candidates), errors };
 }
 

@@ -3,7 +3,7 @@
 
 .adult-toggle {
   flex-shrink: 0;
-  height: var(--control-size);
+  height: var(--field-height);
   padding: 0 var(--space-3);
   background: var(--color-graham-light);
   border-color: var(--color-graham-dark);
