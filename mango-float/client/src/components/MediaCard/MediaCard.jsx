@@ -1,5 +1,5 @@
 // File: client/src/components/MediaCard/MediaCard.jsx
-// Purpose: One media entry as a graham-cracker card: cover, chapter band with progress, title zone, and fact grid.
+// Purpose: One media entry as a graham-cracker card: cover with corner track and details buttons, chapter band with progress, title zone, and fact grid.
 
 import FactGrid from '../FactGrid/FactGrid.jsx';
 import Icon from '../Icon/Icon.jsx';
@@ -12,7 +12,7 @@ import {
 } from '../../constants/mediaOptions.js';
 import './MediaCard.css';
 
-export default function MediaCard({ media, showAdult, onToggleStar, onDetails, onEdit, onDelete }) {
+export default function MediaCard({ media, showAdult, onToggleStar, onDetails }) {
   const coverHidden = media.isAdult && !showAdult;
   const coverClass = coverHidden ? 'media-card__cover media-card__cover--hidden' : 'media-card__cover';
   const total = media.totalChapters;
@@ -20,6 +20,7 @@ export default function MediaCard({ media, showAdult, onToggleStar, onDetails, o
   const chapterLabel = total
     ? `Ch. ${media.currentChapter} / ${total}`
     : `Ch. ${media.currentChapter}`;
+  const sourceUrl = media.latestSourceUrl || media.bookmarkUrl;
 
   const facts = [
     { label: 'Status', value: labelFor(READING_STATUS_OPTIONS, media.readingStatus) },
@@ -44,10 +45,35 @@ export default function MediaCard({ media, showAdult, onToggleStar, onDetails, o
         ) : (
           <div className="media-card__placeholder">No cover</div>
         )}
+
+        {sourceUrl && (
+          <a
+            className="media-card__cover-link"
+            href={sourceUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={`Open ${media.title}`}
+            title={`Open ${media.title}`}
+          />
+        )}
+
         {media.hasNewChapter && (
           <span className="media-card__badge media-card__badge--new">New chapter</span>
         )}
         {media.isAdult && <span className="media-card__badge media-card__badge--adult">18+</span>}
+
+        <div className="media-card__corners">
+          <StarToggle iconOnly starred={media.starred} onToggle={() => onToggleStar(media)} />
+          <button
+            type="button"
+            className="corner-button"
+            aria-label={`Details for ${media.title}`}
+            title="Details"
+            onClick={() => onDetails(media)}
+          >
+            <Icon name="info" />
+          </button>
+        </div>
       </div>
 
       <div className="media-card__band">
@@ -71,15 +97,6 @@ export default function MediaCard({ media, showAdult, onToggleStar, onDetails, o
           <Icon name="user" /> {media.author || 'Unknown author'}
         </p>
         <FactGrid facts={facts} columns="split" />
-      </div>
-
-      <div className="media-card__actions">
-        <StarToggle starred={media.starred} onToggle={() => onToggleStar(media)} />
-        <button type="button" onClick={() => onDetails(media)}>Details</button>
-        <button type="button" onClick={() => onEdit(media)}>Edit</button>
-        <button type="button" className="media-card__delete" onClick={() => onDelete(media)}>
-          Delete
-        </button>
       </div>
     </article>
   );

@@ -49,18 +49,19 @@ export default function SearchResult({ result, inLibrary, loading, showAdult, on
 
       <div className="search-result__col">
         <div className="search-result__top">
-          <div className="search-result__heading">
-            <h3 className="search-result__title" title={preview.title}>
-              {preview.title}
-            </h3>
-            {confidence > 0 && (
-              <span className="search-result__match">
-                <strong>{Math.round(confidence * 100)}%</strong> match
-              </span>
-            )}
-          </div>
+          <h3 className="search-result__title" title={preview.title}>
+            {preview.title}
+          </h3>
+          {confidence > 0 && (
+            <span className="search-result__match">
+              <strong>{Math.round(confidence * 100)}%</strong> match
+            </span>
+          )}
           <p className="search-result__author">
-            <Icon name="user" /> {preview.author || 'Unknown author'}
+            <Icon name="user" />
+            <span className="search-result__author-name" title={preview.author || undefined}>
+              {preview.author || 'Unknown author'}
+            </span>
           </p>
         </div>
 
@@ -95,17 +96,19 @@ export default function SearchResult({ result, inLibrary, loading, showAdult, on
 
       <div className="search-result__side">
         {inLibrary ? (
-          <span className="search-result__action search-result__owned">
-            <Icon name="check" /> In library
-          </span>
+          <div className="search-result__action search-result__action--owned" role="status">
+            <Icon name="check" />
+            <span>On shelf</span>
+          </div>
         ) : (
           <button
             type="button"
-            className="search-result__action btn-primary"
+            className="search-result__action search-result__action--add"
             disabled={loading}
             onClick={() => onAdd(result)}
           >
-            <Icon name="plus" /> {loading ? 'Loading...' : 'Add'}
+            <Icon name="plus" />
+            <span>{loading ? 'Adding...' : 'Add to shelf'}</span>
           </button>
         )}
       </div>

@@ -1,6 +1,8 @@
 // File: client/src/components/MediaDetails/MediaDetails.jsx
-// Purpose: Read-only dialog showing the full saved metadata of one media entry.
+// Purpose: Dialog profile of one media entry: cover and key facts, synopsis, chips, detail rows, and a footer with edit, delete, and open-bookmark actions.
 
+import FactGrid from '../FactGrid/FactGrid.jsx';
+import Icon from '../Icon/Icon.jsx';
 import Modal from '../Modal/Modal.jsx';
 import {
   READING_STATUS_OPTIONS,
@@ -46,14 +48,109 @@ function Row({ label, children }) {
   );
 }
 
-export default function MediaDetails({ media, onClose }) {
-  const progress = media.totalChapters
+function ChipSection({ title, items, chipClass }) {
+  if (!items?.length) return null;
+
+  return (
+    <section>
+      <h3>{title}</h3>
+      <ul className="media-details__chips">
+        {items.map((item) => (
+          <li key={item} className={chipClass}>{item}</li>
+        ))}
+      </ul>
+    </section>
+  );
+}
+
+export default function MediaDetails({ media, showAdult = false, onClose, onEdit, onDelete }) {
+  const coverHidden = media.isAdult && !showAdult;
+  const chapter = media.totalChapters
     ? `${media.currentChapter} / ${media.totalChapters}`
     : String(media.currentChapter);
 
+  const facts = [
+    { label: 'Status', value: labelFor(READING_STATUS_OPTIONS, media.readingStatus) },
+    { label: 'Chapter', value: chapter },
+    {
+      label: 'Rating',
+      value: media.rating ? (
+        <>
+          <Icon name="star" filled />
+          {media.rating}/10
+        </>
+      ) : (
+        'Unrated'
+      ),
+    },
+    { label: 'Tracking', value: media.starred ? 'On' : 'Off' },
+  ];
+
+  const hasActions = Boolean(onEdit || onDelete || media.bookmarkUrl);
+
+  const footer = hasActions ? (
+    <div className="media-details__actions">
+      {onDelete ? (
+        <button
+          type="button"
+          className="media-details__delete"
+          onClick={() => onDelete(media)}
+        >
+          <Icon name="trash" /> Delete
+        </button>
+      ) : (
+        <span />
+      )}
+
+      <div className="media-details__group">
+        {media.bookmarkUrl && (
+          <a
+            className="btn-link"
+            href={media.bookmarkUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <Icon name="external" /> Open bookmark
+          </a>
+        )}
+        {onEdit && (
+          <button type="button" className="btn-primary" onClick={() => onEdit(media)}>
+            <Icon name="pencil" /> Edit
+          </button>
+        )}
+      </div>
+    </div>
+  ) : null;
+
   return (
-    <Modal title={media.title} onClose={onClose}>
+    <Modal title={media.title} onClose={onClose} footer={footer}>
       <div className="media-details">
+        <div className="media-details__summary">
+          <div
+            className={
+              coverHidden
+                ? 'media-details__cover media-details__cover--hidden'
+                : 'media-details__cover'
+            }
+          >
+            {media.coverUrl ? (
+              <img src={media.coverUrl} alt={coverHidden ? 'Hidden cover' : media.title} />
+            ) : (
+              <span className="media-details__no-cover">No cover</span>
+            )}
+          </div>
+
+          <div className="media-details__summary-info">
+            <ul className="media-details__badges">
+              <li className="media-details__badge">{labelFor(TYPE_OPTIONS, media.type)}</li>
+              {media.isAdult && (
+                <li className="media-details__badge media-details__badge--adult">18+</li>
+              )}
+            </ul>
+            <FactGrid facts={facts} columns={2} />
+          </div>
+        </div>
+
         {media.synopsis && (
           <section>
             <h3>Synopsis</h3>
@@ -68,30 +165,17 @@ export default function MediaDetails({ media, onClose }) {
           </section>
         )}
 
+        <ChipSection title="Genres" items={media.genres} chipClass="media-details__genre" />
+        <ChipSection title="Tags" items={media.tags} chipClass="media-details__tag" />
+
         <dl className="media-details__list">
-          <Row label="Type">
-            {labelFor(TYPE_OPTIONS, media.type)}
-            {media.isAdult ? ' · 18+' : ''}
-          </Row>
-          <Row label="Reading">
-            {`${labelFor(READING_STATUS_OPTIONS, media.readingStatus)} · chapter ${progress}`}
-          </Row>
           <Row label="Author">{media.author}</Row>
           <Row label="Staff">{formatStaff(media.staff)}</Row>
           <Row label="Published">{formatDates(media.startDate, media.endDate)}</Row>
-          <Row label="Genres">{(media.genres ?? []).join(', ')}</Row>
-          <Row label="Tags">{(media.tags ?? []).join(', ')}</Row>
           <Row label="Serialization">{(media.serialization ?? []).join(', ')}</Row>
           <Row label="Source material">{media.sourceMaterial}</Row>
           <Row label="Statistics">{formatStatistics(media.statistics)}</Row>
           <Row label="Other titles">{(media.otherTitles ?? []).join(' · ')}</Row>
-          <Row label="Bookmark">
-            {media.bookmarkUrl ? (
-              <a href={media.bookmarkUrl} target="_blank" rel="noopener noreferrer">
-                Open bookmark
-              </a>
-            ) : null}
-          </Row>
         </dl>
       </div>
     </Modal>

@@ -5,8 +5,7 @@ import { useEffect } from 'react';
 import Icon from '../Icon/Icon.jsx';
 import './Modal.css';
 
-export default function Modal({ title, onClose, children }) {
-  useEffect(() => {
+export default function Modal({ title, onClose, footer = null, children }) {  useEffect(() => {
     const handleKey = (event) => {
       if (event.key === 'Escape') onClose();
     };
@@ -33,6 +32,7 @@ export default function Modal({ title, onClose, children }) {
           </button>
         </header>
         <div className="modal__body">{children}</div>
+        {footer && <footer className="modal__footer">{footer}</footer>}
       </div>
     </div>
   );

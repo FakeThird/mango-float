@@ -130,20 +130,39 @@
   margin-top: auto;
 }
 
-.media-card__actions {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: var(--space-2);
-  padding: var(--space-3);
-  border-top: 2px solid var(--color-border);
+/* Cover link: fills the cover; badges and the corner gap let clicks through to it */
+.media-card__cover-link {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
 }
 
-.media-card__actions button {
-  width: 100%;
-  padding: var(--space-1) var(--space-2);
-  font-size: 0.85rem;
+.media-card__cover-link:focus-visible {
+  outline: 3px solid var(--color-accent);
+  outline-offset: -6px;
 }
 
-.media-card__actions .media-card__delete {
-  color: var(--color-danger);
+.media-card__badge {
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Corner buttons: larger than the rail's, only the buttons themselves catch clicks */
+.media-card__corners {
+  position: absolute;
+  right: var(--space-2);
+  bottom: var(--space-2);
+  left: var(--space-2);
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
+}
+
+.media-card__corners .corner-button {
+  width: var(--card-action);
+  height: var(--card-action);
+  font-size: 1.25rem;
+  pointer-events: auto;
 }

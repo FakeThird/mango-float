@@ -10,8 +10,6 @@ export default function MediaGrid({
   emptyMessage = 'No media saved yet.',
   onToggleStar,
   onDetails,
-  onEdit,
-  onDelete,
 }) {
   if (items.length === 0) {
     return <p className="media-grid__empty">{emptyMessage}</p>;
@@ -26,8 +24,6 @@ export default function MediaGrid({
           showAdult={showAdult}
           onToggleStar={onToggleStar}
           onDetails={onDetails}
-          onEdit={onEdit}
-          onDelete={onDelete}
         />
       ))}
     </div>

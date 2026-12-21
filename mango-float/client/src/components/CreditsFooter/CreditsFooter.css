@@ -33,13 +33,17 @@
   width: var(--icon-tile);
   height: var(--icon-tile);
   padding: var(--space-1);
-  border-radius: var(--radius-1);
+  border-radius: 50%;
   background: var(--color-surface);
 }
 
 .credits__logo img {
+  display: block;
   width: 100%;
   height: 100%;
+  max-width: var(--icon-tile);
+  max-height: var(--icon-tile);
+  border-radius: 50%;
   object-fit: contain;
 }
 

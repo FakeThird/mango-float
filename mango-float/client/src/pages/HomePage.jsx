@@ -136,7 +136,9 @@ export default function HomePage() {
 
       <GuideCards />
 
-      {viewing && <MediaDetails media={viewing} onClose={() => setViewing(null)} />}
+      {viewing && (
+        <MediaDetails media={viewing} showAdult={showAdult} onClose={() => setViewing(null)} />
+      )}
     </div>
   );
 }

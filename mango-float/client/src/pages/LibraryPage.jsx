@@ -59,12 +59,19 @@ export default function LibraryPage() {
     setEditing(null);
   }
 
+    function handleEdit(item) {
+      setViewing(null);
+      // Open the editor after the popup has unmounted, so the two dialogs never overlap.
+      setTimeout(() => setEditing(item), 0);
+    }
+
   async function handleDelete(item) {
     if (!window.confirm(`Delete "${item.title}"?`)) return;
     setError('');
     try {
       await api.deleteMedia(item.id);
       setMedia((list) => list.filter((entry) => entry.id !== item.id));
+      setViewing(null);
     } catch (err) {
       setError(err.message);
     }
@@ -114,11 +121,17 @@ export default function LibraryPage() {
         }
         onToggleStar={handleToggleStar}
         onDetails={setViewing}
-        onEdit={setEditing}
-        onDelete={handleDelete}
       />
 
-      {viewing && <MediaDetails media={viewing} onClose={() => setViewing(null)} />}
+      {viewing && (
+        <MediaDetails
+          media={viewing}
+          showAdult={showAdult}
+          onClose={() => setViewing(null)}
+          onEdit={handleEdit}
+          onDelete={handleDelete}
+        />
+      )}
 
       {editing && (
         <MediaEditor media={editing} onSave={handleSave} onCancel={() => setEditing(null)} />

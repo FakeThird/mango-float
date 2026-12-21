@@ -86,6 +86,7 @@
 
   /* search result facts */
   --result-cover-width: 80px;
+  --result-action-width: 7.5rem;
 
   /* cracker */
   --cracker-width: 20vmax;
@@ -104,8 +105,12 @@
 
   /* logo */
   --logo-size: 40px;
+  --details-cover: 96px;
 
   /* filter menu */
   --menu-width: 18rem;
   --menu-max-height: 70vh;
+
+  /* card actions */
+  --card-action: 40px;
 }

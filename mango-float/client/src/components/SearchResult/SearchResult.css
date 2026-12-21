@@ -1,18 +1,19 @@
 /* File: client/src/components/SearchResult/SearchResult.css
-   Purpose: Lookup result row with a 2x2 info area (shared subgrid rows), flat match tag, and full-height cover; values come from tokens.css. */
+   Purpose: Lookup result row: cover, 2x2 info area, and a fixed-width action panel pinned to the card's right edge at full height; values come from tokens.css. */
 
 .search-result {
+  position: relative;
   display: grid;
   grid-template-columns:
     var(--result-cover-width)
     minmax(0, 1.2fr)
-    minmax(0, 1fr)
-    auto;
+    minmax(0, 1fr);
   grid-template-rows: auto auto;
   column-gap: var(--space-3);
   row-gap: var(--space-2);
   align-items: stretch;
-  padding: var(--space-3);
+  padding: var(--space-3) calc(var(--result-action-width) + var(--space-3)) var(--space-3) var(--space-3);
+  overflow: hidden;
   background: var(--color-surface);
   border: 2px solid var(--color-graham);
   border-radius: var(--radius-1);
@@ -82,23 +83,14 @@
 
 .search-result__top {
   display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: var(--space-2);
   align-content: start;
-  gap: var(--space-2);
-  min-width: 0;
-}
-
-/* Title and match tag share one row: the tag hugs the right, the title trails off */
-
-.search-result__heading {
-  display: flex;
   align-items: center;
-  justify-content: space-between;
-  gap: var(--space-2);
   min-width: 0;
 }
 
 .search-result__title {
-  flex: 1 1 0;
   min-width: 0;
   overflow: hidden;
   font-size: 1.3rem;
@@ -106,10 +98,7 @@
   white-space: nowrap;
 }
 
-/* Match: a flat square-cornered tag, unlike the rounded outlined mango buttons */
-
 .search-result__match {
-  flex: 0 0 auto;
   display: inline-flex;
   align-items: baseline;
   gap: var(--space-1);
@@ -134,10 +123,20 @@
 
 .search-result__author {
   display: flex;
+  grid-column: 1;
+  grid-row: 2;
   align-items: center;
   gap: var(--space-1);
+  min-width: 0;
   color: var(--color-text-muted);
   font-size: 0.9rem;
+}
+
+.search-result__author-name {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .search-result__group {
@@ -180,36 +179,70 @@
   font-size: 0.75rem;
 }
 
-/* Column 3: only the action, centered across both rows */
-
-.search-result__side {
-  display: grid;
-  grid-row: span 2;
-  align-content: center;
-}
+/* Action panel: pinned to the right edge, same width and full height on every card */
 
 .search-result__action {
-  justify-content: center;
-  padding: var(--space-2) var(--space-4);
-}
-
-.search-result__owned {
-  display: inline-flex;
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  flex-direction: column;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
-  border: 2px solid var(--color-graham-dark);
-  border-radius: var(--radius-pill);
-  background: var(--color-graham-light);
+  width: var(--result-action-width);
+  margin: 0;
+  padding: var(--space-3) var(--space-2);
+  border: none;
+  border-left: 2px solid var(--color-graham-dark);
+  border-radius: 0;
   font-family: var(--font-display);
+  font-size: 0.95rem;
   font-weight: 600;
+  line-height: 1.2;
+  text-align: center;
+  transform: none;
 }
 
-/* Narrow screens: drop the shared rows; cover + column 1 on top, then column 2, then the action */
+.search-result__action .icon {
+  width: 1.75rem;
+  height: 1.75rem;
+}
+
+.search-result__action--add {
+  background: var(--color-accent);
+  color: var(--color-on-accent);
+}
+
+.search-result__action--add:hover:not(:disabled) {
+  background: var(--color-accent-soft);
+}
+
+.search-result__action--add:active {
+  transform: none;
+}
+
+.search-result__action--add:focus-visible {
+  outline-offset: -6px;
+}
+
+.search-result__action--owned {
+  background: var(--color-graham-dark);
+  color: var(--color-on-dark);
+}
+
+.search-result__action--owned .icon {
+  color: var(--color-accent-soft);
+}
+
+/* Narrow screens: the action becomes a full-width bar under the info */
 
 @media (max-width: 900px) {
   .search-result {
     grid-template-columns: var(--result-cover-width) minmax(0, 1fr);
     grid-template-rows: none;
+    padding: var(--space-3) var(--space-3) 0;
   }
 
   .search-result__cover-wrap {
@@ -217,18 +250,24 @@
     min-height: calc(var(--result-cover-width) * 1.5);
   }
 
-  .search-result__col,
-  .search-result__side {
+  .search-result__col {
     grid-row: auto;
     grid-template-rows: none;
-  }
-
-  .search-result__col {
     gap: var(--space-2);
   }
 
-  .search-result__col:nth-of-type(3),
-  .search-result__side {
+  .search-result__col:nth-of-type(3) {
     grid-column: 1 / -1;
+  }
+
+  .search-result__action {
+    position: static;
+    grid-column: 1 / -1;
+    flex-direction: row;
+    width: auto;
+    margin: var(--space-1) calc(var(--space-3) * -1) 0;
+    padding: var(--space-2) var(--space-3);
+    border-top: 2px solid var(--color-graham-dark);
+    border-left: none;
   }
 }

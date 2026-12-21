@@ -1,31 +1,12 @@
 // File: client/src/components/CoverRail/CoverRail.jsx
-// Purpose: Titled horizontal rail of fixed-size covers with corner action buttons, a plain two-line title link, scroll arrows, and an empty state.
+// Purpose: Titled horizontal rail of fixed-size covers with corner actions (mark read left, details right), a plain two-line title link, scroll arrows, and an empty state.
 
 import { useRef } from 'react';
-import { Link } from 'react-router-dom';
 import Icon from '../Icon/Icon.jsx';
+import MediaLink from '../MediaLink/MediaLink.jsx';
 import './CoverRail.css';
 
 const SCROLL_SHARE = 0.8;
-
-// The title is the card's only link; CSS stretches it over the whole card.
-function RailLink({ item }) {
-  const href = item.latestSourceUrl || item.bookmarkUrl;
-
-  if (href) {
-    return (
-      <a className="rail__link" href={href} target="_blank" rel="noopener noreferrer" title={item.title}>
-        {item.title}
-      </a>
-    );
-  }
-
-  return (
-    <Link className="rail__link" to="/library" title={item.title}>
-      {item.title}
-    </Link>
-  );
-}
 
 export default function CoverRail({
   title,
@@ -86,28 +67,28 @@ export default function CoverRail({
 
                     {(onDetails || onMarkRead) && (
                       <div className="rail__actions">
-                        {onDetails && (
-                          <button
-                            type="button"
-                            className="rail__action"
-                            aria-label={`Details for ${item.title}`}
-                            title="Details"
-                            disabled={busy}
-                            onClick={() => onDetails(item)}
-                          >
-                            <Icon name="info" />
-                          </button>
-                        )}
                         {onMarkRead && item.hasNewChapter && (
                           <button
                             type="button"
-                            className="rail__action btn-primary"
+                            className="corner-button corner-button--accent"
                             aria-label={`Mark ${item.title} as read`}
                             title="Mark read"
                             disabled={busy}
                             onClick={() => onMarkRead(item)}
                           >
                             <Icon name="check" />
+                          </button>
+                        )}
+                        {onDetails && (
+                          <button
+                            type="button"
+                            className="corner-button rail__details"
+                            aria-label={`Details for ${item.title}`}
+                            title="Details"
+                            disabled={busy}
+                            onClick={() => onDetails(item)}
+                          >
+                            <Icon name="info" />
                           </button>
                         )}
                       </div>
@@ -120,7 +101,9 @@ export default function CoverRail({
                   </div>
                 </div>
 
-                <RailLink item={item} />
+                <MediaLink item={item} className="rail__link" title={item.title}>
+                  {item.title}
+                </MediaLink>
               </li>
             );
           })}

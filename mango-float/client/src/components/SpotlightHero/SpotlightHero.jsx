@@ -1,10 +1,11 @@
 // File: client/src/components/SpotlightHero/SpotlightHero.jsx
-// Purpose: Home hero: kicker and pager on top, title/chips with the open button beside them, a three-line synopsis, and the pager dots as the last row.
+// Purpose: Home hero whose whole stage is a link to the series; kicker and pager on top, one-line title, three-line synopsis, and the pager dots as the last row.
 
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import ChapterCheckTip from '../ChapterCheckTip/ChapterCheckTip.jsx';
 import Icon from '../Icon/Icon.jsx';
+import MediaLink from '../MediaLink/MediaLink.jsx';
 import {
   READING_STATUS_OPTIONS,
   TYPE_OPTIONS,
@@ -56,58 +57,59 @@ export default function SpotlightHero({ items, showAdult, check }) {
 
           <div className="spotlight__info">
             <div className="spotlight__head">
-                <p key={`kicker-${media.id}`} className="spotlight__kicker spotlight__swap">
+              <p key={`kicker-${media.id}`} className="spotlight__kicker spotlight__swap">
                 {media.hasNewChapter ? 'New chapter waiting' : 'On your shelf'}
-                </p>
+              </p>
 
-                {count > 1 && (
+              {count > 1 && (
                 <div className="spotlight__pager">
-                    <span className="spotlight__count">{index + 1} / {count}</span>
-                    <button type="button" aria-label="Previous series" onClick={() => step(-1)}>
+                  <span className="spotlight__count">{index + 1} / {count}</span>
+                  <button type="button" aria-label="Previous series" onClick={() => step(-1)}>
                     <Icon name="arrow-left" />
-                    </button>
-                    <button type="button" aria-label="Next series" onClick={() => step(1)}>
+                  </button>
+                  <button type="button" aria-label="Next series" onClick={() => step(1)}>
                     <Icon name="arrow-right" />
-                    </button>
+                  </button>
                 </div>
-                )}
+              )}
             </div>
 
             <div key={`body-${media.id}`} className="spotlight__body spotlight__swap" aria-live="polite">
-                <div className="spotlight__top">
-                <div className="spotlight__heading">
-                    <h1 className="spotlight__title" title={media.title}>{media.title}</h1>
-                    <ul className="spotlight__chips">
-                    {buildChips(media).map((chip, position) => (
-                        <li key={`${chip}-${position}`} className="spotlight__chip">{chip}</li>
-                    ))}
-                    </ul>
-                </div>
+              <div className="spotlight__heading">
+                <h1 className="spotlight__title" title={media.title}>{media.title}</h1>
+                <ul className="spotlight__chips">
+                  {buildChips(media).map((chip, position) => (
+                    <li key={`${chip}-${position}`} className="spotlight__chip">{chip}</li>
+                  ))}
+                </ul>
+              </div>
 
-                <Link className="spotlight__cta" to="/library">
-                    Open library <Icon name="arrow-right" />
-                </Link>
-                </div>
-
-                {media.synopsis && <p className="spotlight__synopsis">{media.synopsis}</p>}
+              {media.synopsis && <p className="spotlight__synopsis">{media.synopsis}</p>}
             </div>
 
             {count > 1 && (
-                <ul className="spotlight__dots" aria-label="Choose a featured series">
+              <ul className="spotlight__dots" aria-label="Choose a featured series">
                 {items.map((item, position) => (
-                    <li key={item.id}>
+                  <li key={item.id}>
                     <button
-                        type="button"
-                        className={position === index ? 'spotlight__dot spotlight__dot--on' : 'spotlight__dot'}
-                        aria-label={`Show ${item.title}`}
-                        aria-current={position === index ? 'true' : undefined}
-                        onClick={() => jump(position)}
+                      type="button"
+                      className={position === index ? 'spotlight__dot spotlight__dot--on' : 'spotlight__dot'}
+                      aria-label={`Show ${item.title}`}
+                      aria-current={position === index ? 'true' : undefined}
+                      onClick={() => jump(position)}
                     />
-                    </li>
+                  </li>
                 ))}
-                </ul>
+              </ul>
             )}
           </div>
+
+          <MediaLink
+            item={media}
+            className="spotlight__link"
+            aria-label={`Open ${media.title}`}
+            title={`Open ${media.title}`}
+          />
         </div>
       ) : (
         <div className="spotlight__empty">

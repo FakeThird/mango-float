@@ -136,38 +136,26 @@
   white-space: nowrap;
 }
 
+/* Full-width strip along the cover bottom; clicks pass through the gap to the card link */
 .rail__actions {
   position: absolute;
   right: var(--space-2);
   bottom: var(--space-2);
+  left: var(--space-2);
   z-index: 1;
   display: flex;
-  gap: var(--space-1);
+  align-items: center;
+  justify-content: space-between;
+  pointer-events: none;
 }
 
-.rail__action {
-  width: var(--rail-action);
-  height: var(--rail-action);
-  padding: 0;
-  border: 2px solid var(--color-text);
-  background: var(--color-surface);
-  box-shadow: var(--shadow-2);
-  color: var(--color-text);
-  font-size: 1rem;
+.rail__actions > * {
+  pointer-events: auto;
 }
 
-.rail__action:hover {
-  background: var(--color-highlight);
-}
-
-.rail__action.btn-primary {
-  background: var(--color-accent);
-  border-color: var(--color-on-accent);
-  color: var(--color-on-accent);
-}
-
-.rail__action.btn-primary:hover {
-  background: var(--color-accent-soft);
+/* Keeps Details on the right even when it is the only button */
+.rail__details {
+  margin-left: auto;
 }
 
 /* Title: plain text, two lines then an ellipsis; no padding, so no third line can show */
