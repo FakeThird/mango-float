@@ -62,6 +62,7 @@ function el(tag, props = {}, ...children) {
 
   for (const [key, value] of Object.entries(props)) {
     if (key === 'class') node.className = value;
+    else if (key === 'role' || key.startsWith('aria-')) node.setAttribute(key, value);
     else if (key.startsWith('on')) node.addEventListener(key.slice(2), value);
     else node[key] = value;
   }
@@ -321,33 +322,74 @@ function field(label, input, extraClass = '') {
   return el('label', { class: `review__field ${extraClass}`.trim() }, label, input);
 }
 
+function eyeIcon(open) {
+  const ns = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(ns, 'svg');
+  svg.setAttribute('class', 'review__icon');
+  svg.setAttribute('viewBox', '0 0 24 24');
+  svg.setAttribute('aria-hidden', 'true');
+
+  const shapes = open
+    ? [
+        ['path', { d: 'M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z' }],
+        ['circle', { cx: 12, cy: 12, r: 3 }],
+      ]
+    : [
+        ['path', { d: 'M10.73 5.08A10.43 10.43 0 0 1 12 5c7 0 10 7 10 7a13.16 13.16 0 0 1-1.67 2.68' }],
+        ['path', { d: 'M6.61 6.61A13.526 13.526 0 0 0 2 12s3 7 10 7a9.74 9.74 0 0 0 5.39-1.61' }],
+        ['path', { d: 'm2 2 20 20' }],
+      ];
+
+  for (const [name, attrs] of shapes) {
+    const shape = document.createElementNS(ns, name);
+    for (const [attr, value] of Object.entries(attrs)) shape.setAttribute(attr, value);
+    svg.append(shape);
+  }
+
+  return svg;
+}
+
+function adultToggle() {
+  return el(
+    'button',
+    {
+      type: 'button',
+      role: 'switch',
+      'aria-checked': String(showAdult),
+      'aria-label': 'Show 18+ covers',
+      title: showAdult ? '18+ covers shown' : '18+ covers blurred',
+      class: showAdult ? 'review__adult review__adult--on' : 'review__adult',
+      onclick: () => {
+        showAdult = !showAdult;
+        writeFlag(showAdult);
+        render();
+      },
+    },
+    eyeIcon(showAdult),
+    '18+'
+  );
+}
+
 function header() {
-  const position = Math.min(cursor + 1, summary.pending.length);
+  const total = summary.pending.length;
+  const position = Math.min(cursor + 1, total);
 
   return el(
     'div',
     { class: 'review__header' },
     el(
-      'span',
-      { class: 'review__progress' },
-      `Series ${position} of ${summary.pending.length} · ${summary.saved} imported · ` +
-        `${summary.dismissed} removed · ${summary.skipped} skipped`
+      'div',
+      { class: 'review__status' },
+      el(
+        'span',
+        { class: 'review__progress' },
+        `Series ${position} of ${total} · ${summary.saved} imported · ` +
+          `${summary.dismissed} removed · ${summary.skipped} skipped`
+      ),
+      el('progress', { class: 'review__bar', max: total || 1, value: Math.min(cursor, total) })
     ),
-    el(
-      'label',
-      { class: 'review__field--check' },
-      el('input', {
-        type: 'checkbox',
-        checked: showAdult,
-        onchange: (event) => {
-          showAdult = event.target.checked;
-          writeFlag(showAdult);
-          render();
-        },
-      }),
-      'Show adult covers'
-    ),
-    el('button', { type: 'button', onclick: showDone }, 'Finish & close')
+    adultToggle(),
+    el('button', { type: 'button', class: 'btn-primary', onclick: showDone }, 'Finish & close')
   );
 }
 
@@ -472,6 +514,7 @@ function resultRow(result) {
           'button',
           {
             type: 'button',
+            class: 'review__remove',
             onclick: (event) => {
               event.preventDefault();
               dismiss();
