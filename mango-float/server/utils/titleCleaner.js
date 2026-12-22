@@ -1,5 +1,5 @@
-// File: tools/bookmark-import/titleCleaner.js
-// Purpose: Derives a MAL search query and a current chapter number from a bookmark title and url.
+// File: server/utils/titleCleaner.js
+// Purpose: Regex fallback that derives a search query and a chapter number from a bookmark title and url.
 
 const CHAPTER_PATTERN = /\b(?:chapter|ch\.?|episode|ep\.?)\s*[-_#]?\s*(\d+)(?:\.\d+)?/i;
 const CHAPTER_ONLY_PATTERN = /^(?:chapter|ch\.?|episode|ep\.?)\s*[-_#]?\s*\d/i;

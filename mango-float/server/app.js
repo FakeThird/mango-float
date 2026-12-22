@@ -14,7 +14,7 @@ const app = express();
 
 app.use(cors({ origin: env.clientOrigin }));
 app.use(express.json());
-
+    
 app.use('/api/home', homeRoutes);
 app.use('/api/media', mediaRoutes);
 app.use('/api/lookup', lookupRoutes);
