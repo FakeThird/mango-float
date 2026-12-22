@@ -153,16 +153,16 @@
 
 .review__candidates {
   display: grid;
-  gap: var(--space-2);
+  gap: var(--space-1);
   list-style: none;
 }
 
 .review__candidate {
   display: grid;
-  grid-template-columns: auto var(--review-cover) minmax(0, 1fr) auto;
-  align-items: center;
-  gap: var(--space-3);
-  padding: var(--space-2) var(--space-3);
+  grid-template-columns: auto var(--review-cover) minmax(0, 1fr);
+  align-items: start;
+  gap: var(--space-2);
+  padding: var(--space-2);
   background: var(--color-surface);
   border: 2px solid var(--color-graham);
   border-radius: var(--radius-1);
@@ -170,6 +170,10 @@
   transition:
     background var(--duration-fast) var(--ease-flow),
     border-color var(--duration-fast) var(--ease-flow);
+}
+
+.review__candidate > input {
+  align-self: center;
 }
 
 .review__candidate:hover {
@@ -185,40 +189,133 @@
 }
 
 .review__candidate--disabled {
-  opacity: 0.7;
+  opacity: 0.8;
   cursor: default;
 }
 
 /* Manual row has no cover or action: radio, then text */
-.review__candidate:not(:has(.review__cover)) {
+.review__candidate:not(:has(.review__cover-wrap)) {
   grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
   font-family: var(--font-display);
   font-weight: 500;
 }
 
-.review__cover {
+/* One cover box for every row and the form: fixed width, 2:3, clipped, same fallback */
+.review__cover-wrap {
+  position: relative;
   width: var(--review-cover);
+  flex-shrink: 0;
   aspect-ratio: 2 / 3;
-  object-fit: cover;
+  overflow: hidden;
   background: var(--color-graham-light);
   border: 2px solid var(--color-graham-dark);
   border-radius: var(--radius-1);
 }
 
-.review__cover--hidden {
+.review__cover {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.review__cover--empty {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-1);
+  color: var(--color-text-muted);
+  font-size: 0.75rem;
+  text-align: center;
+}
+
+.review__cover-wrap--hidden .review__cover {
   filter: blur(var(--blur-adult));
+}
+
+.review__cover-edit {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--space-3);
+}
+
+.review__cover-edit .review__field {
+  flex: 1;
+  min-width: 0;
 }
 
 .review__candidate-info {
   display: grid;
-  gap: var(--space-1);
+  gap: 2px;
   min-width: 0;
 }
 
-.review__candidate-info strong {
+/* Author and genres share one trimmed line */
+.review__meta--line {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review__heading {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.review__heading strong {
+  flex: 1;
+  min-width: 0;
   overflow: hidden;
   font-family: var(--font-display);
   font-size: 1.05rem;
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.review__heading .review__tag {
+  flex-shrink: 0;
+}
+
+/* Same four cells on every result */
+.review__facts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 2px solid var(--color-graham);
+  border-radius: var(--radius-1);
+  overflow: hidden;
+}
+
+.review__fact {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-1);
+  min-width: 0;
+  padding: 2px var(--space-2);
+  background: var(--color-milk);
+}
+
+.review__fact + .review__fact {
+  border-left: 2px solid var(--color-graham);
+}
+
+.review__fact dt {
+  flex-shrink: 0;
+  color: var(--color-text-muted);
+  font-size: 0.6rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.review__fact dd {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 0.8rem;
   font-weight: 600;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -255,7 +352,12 @@
   background: var(--color-danger);
 }
 
+.review__tag--owned {
+  background: var(--color-success);
+}
+
 .review__remove {
+  justify-self: start;
   padding: var(--space-1) var(--space-3);
   font-size: 0.85rem;
 }
@@ -325,12 +427,16 @@
 }
 
 @media (max-width: 640px) {
-  .review__candidate {
-    grid-template-columns: auto var(--review-cover) minmax(0, 1fr);
+  .review__facts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
-  .review__remove {
-    grid-column: 1 / -1;
+  .review__fact:nth-child(3) {
+    border-left: none;
+  }
+
+  .review__fact:nth-child(n + 3) {
+    border-top: 2px solid var(--color-graham);
   }
 
   .review__grid {

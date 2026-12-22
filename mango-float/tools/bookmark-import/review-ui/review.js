@@ -18,6 +18,15 @@ const TYPES = [
   { value: 'other', label: 'Other' },
 ];
 
+const PUBLISH_STATUSES = {
+  publishing: 'Publishing',
+  finished: 'Finished',
+  hiatus: 'On hiatus',
+  unknown: 'Unknown',
+};
+
+const EMPTY = '–';
+const MAX_GENRES = 4;
 const AUTO_SELECT_CONFIDENCE = 0.8;
 const MAX_BOOKMARKS_SHOWN = 5;
 const ADULT_KEY = 'mangoFloat.importShowAdult';
@@ -297,6 +306,38 @@ async function dismiss() {
   }
 }
 
+// One cover box for every row and the details form: same size, same blur rule, same "No cover" fallback.
+function coverBox(url, title, hidden) {
+  const wrap = el('div', { class: hidden ? 'review__cover-wrap review__cover-wrap--hidden' : 'review__cover-wrap' });
+  const empty = () => el('span', { class: 'review__cover review__cover--empty' }, 'No cover');
+
+  if (!url) {
+    wrap.append(empty());
+    return wrap;
+  }
+
+  const image = el('img', {
+    class: 'review__cover',
+    src: url,
+    alt: hidden ? 'Hidden cover' : title,
+    loading: 'lazy',
+  });
+  image.addEventListener('error', () => image.replaceWith(empty()));
+  wrap.append(image);
+  return wrap;
+}
+
+// Label-over-value cells; every result shows the same four facts, with a dash when a value is missing.
+function factGrid(facts) {
+  return el(
+    'dl',
+    { class: 'review__facts' },
+    ...facts.map((fact) =>
+      el('div', { class: 'review__fact' }, el('dt', {}, fact.label), el('dd', {}, fact.value || EMPTY))
+    )
+  );
+}
+
 function textInput(name, type = 'text', extra = {}) {
   return el('input', {
     type,
@@ -463,20 +504,19 @@ function manualRow() {
 function resultRow(result) {
   const { preview } = result;
   const selected = selectedId === result.id;
+  const hidden = Boolean(preview.isAdult) && !showAdult;
   const classes = ['review__candidate'];
   if (selected) classes.push('review__candidate--selected');
   if (result.inLibrary) classes.push('review__candidate--disabled');
 
-  const details = [
-    typeLabel(preview.type),
-    preview.startDate ? preview.startDate.slice(0, 4) : '',
-    preview.publishStatus === 'unknown' ? '' : preview.publishStatus,
-    preview.totalChapters ? `${preview.totalChapters} chapters` : '',
-  ]
-    .filter(Boolean)
-    .join(' · ');
-
-  const coverClass = preview.isAdult && !showAdult ? 'review__cover review__cover--hidden' : 'review__cover';
+  const hasStatus = preview.publishStatus && preview.publishStatus !== 'unknown';
+  const facts = [
+    { label: 'Type', value: typeLabel(preview.type) },
+    { label: 'Year', value: preview.startDate ? preview.startDate.slice(0, 4) : '' },
+    { label: 'Status', value: hasStatus ? PUBLISH_STATUSES[preview.publishStatus] ?? preview.publishStatus : '' },
+    { label: 'Chapters', value: preview.totalChapters ? String(preview.totalChapters) : '' },
+  ];
+  const genres = (preview.genres ?? []).slice(0, MAX_GENRES).join(', ');
 
   return el(
     'li',
@@ -491,37 +531,44 @@ function resultRow(result) {
         disabled: result.inLibrary,
         onchange: () => selectResult(result),
       }),
-      preview.coverUrl
-        ? el('img', { class: coverClass, src: preview.coverUrl, alt: '' })
-        : el('div', { class: 'review__cover' }),
+      coverBox(preview.coverUrl, preview.title, hidden),
       el(
         'div',
         { class: 'review__candidate-info' },
-        el('strong', {}, preview.title),
-        el('div', { class: 'review__meta' }, details),
-        el('div', { class: 'review__meta' }, preview.author || 'Unknown author'),
+        el(
+          'div',
+          { class: 'review__heading' },
+          el('strong', { title: preview.title }, preview.title),
+          result.confidence > 0 &&
+            el('span', { class: 'review__tag' }, `${Math.round(result.confidence * 100)}% match`)
+        ),
+        el(
+          'div',
+          { class: 'review__meta review__meta--line' },
+          `${preview.author || 'Unknown author'} · ${genres || EMPTY}`
+        ),
+        factGrid(facts),
         el(
           'div',
           { class: 'review__chips' },
           ...result.sources.map((source) => el('span', { class: 'review__chip' }, source.label)),
-          result.confidence > 0 &&
-            el('span', { class: 'review__tag' }, `${Math.round(result.confidence * 100)}% match`),
-          preview.isAdult && el('span', { class: 'review__tag review__tag--adult' }, '18+')
-        )
-      ),
-      result.inLibrary &&
-        el(
-          'button',
-          {
-            type: 'button',
-            class: 'review__remove',
-            onclick: (event) => {
-              event.preventDefault();
-              dismiss();
+          preview.isAdult && el('span', { class: 'review__tag review__tag--adult' }, '18+'),
+          result.inLibrary && el('span', { class: 'review__tag review__tag--owned' }, 'In library')
+        ),
+        result.inLibrary &&
+          el(
+            'button',
+            {
+              type: 'button',
+              class: 'review__remove',
+              onclick: (event) => {
+                event.preventDefault();
+                dismiss();
+              },
             },
-          },
-          'In library · remove bookmarks'
-        )
+            'Remove these bookmarks'
+          )
+      )
     )
   );
 }
@@ -585,7 +632,12 @@ function detailsSection() {
           form.type = value;
         })
       ),
-      field('Cover URL', textInput('coverUrl', 'url'), 'review__field--wide'),
+      el(
+        'div',
+        { class: 'review__field--wide review__cover-edit' },
+        coverBox(form.coverUrl.trim(), form.title, Boolean(record?.isAdult) && !showAdult),
+        field('Cover URL', textInput('coverUrl', 'url', { onchange: render }))
+      ),
       field(
         'Reading status',
         selectInput(READING_STATUSES, form.readingStatus, (value) => {
