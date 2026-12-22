@@ -29,4 +29,4 @@ client/*.sln
 client/*.sw?
 
 # Server Node.js
-server/data
+server/data/*
