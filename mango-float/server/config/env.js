@@ -13,4 +13,8 @@ export const env = {
   userAgent: process.env.APP_USER_AGENT || 'MangoFloat/1.0 (personal project)',
   checkCron: process.env.CHECK_CRON || '0 8 * * *',
   aiEnabled: process.env.AI_ENABLED !== 'false',
+  omnirouteBaseUrl: (process.env.OMNIROUTE_BASE_URL || 'http://localhost:20128/v1').replace(/\/+$/, ''),
+  omnirouteApiKey: process.env.OMNIROUTE_API_KEY || '',
+  omnirouteModel: process.env.OMNIROUTE_MODEL || 'auto',
+  omnirouteSearchModel: process.env.OMNIROUTE_SEARCH_MODEL || '',
 };
