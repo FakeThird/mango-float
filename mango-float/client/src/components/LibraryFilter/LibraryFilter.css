@@ -1,5 +1,5 @@
 /* File: client/src/components/LibraryFilter/LibraryFilter.css
-   Purpose: Two-column option groups with highlighted rows for the library filter; values come from tokens.css. */
+   Purpose: Quiet sort and filter panel: small uppercase section labels with option pills that light up mango when chosen; values come from tokens.css. */
 
 .library-filter {
   display: grid;
@@ -7,43 +7,79 @@
 }
 
 .library-filter__group {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--space-1);
   min-width: 0;
   border: none;
 }
 
+/* Section label: small, uppercase, one graham rule under it */
 .library-filter__group legend {
-  grid-column: 1 / -1;
   width: 100%;
-  margin-bottom: var(--space-1);
+  margin-bottom: var(--space-2);
   padding-bottom: var(--space-1);
   border-bottom: 2px solid var(--color-graham);
   color: var(--color-graham-dark);
   font-family: var(--font-display);
-  font-size: 0.85rem;
+  font-size: 0.75rem;
   font-weight: 600;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
 }
 
-.library-filter__option {
-  display: flex;
-  align-items: center;
-  gap: var(--space-2);
-  padding: var(--space-1) var(--space-2);
-  border-radius: var(--radius-1);
-  cursor: pointer;
+/* The sort dropdown takes its own full row above the direction pills */
+.library-filter__group select {
+  flex: 1 0 100%;
+  height: var(--control-size);
+  margin-bottom: var(--space-1);
   font-size: 0.9rem;
-  transition: background var(--duration-fast) var(--ease-flow);
+}
+
+/* Options are pills, so many choices read as one calm row instead of a long list */
+.library-filter__option {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  padding: 2px var(--space-3);
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  font-size: 0.85rem;
+  line-height: 1.6;
+  transition:
+    background var(--duration-fast) var(--ease-flow),
+    border-color var(--duration-fast) var(--ease-flow);
+}
+
+/* The real checkbox or radio stays in the page for keyboards and screen readers, just not drawn */
+.library-filter__option input {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  opacity: 0;
+  pointer-events: none;
 }
 
 .library-filter__option:hover {
   background: var(--color-milk);
+  border-color: var(--color-graham);
 }
 
+/* Chosen: mango fill, darker edge and bolder text, so it never relies on color alone */
 .library-filter__option:has(input:checked) {
-  background: var(--color-highlight);
+  background: var(--color-accent);
+  border-color: var(--color-on-accent);
+  color: var(--color-on-accent);
   font-weight: 700;
+}
+
+.library-filter__option:has(input:checked):hover {
+  background: var(--color-accent-soft);
+}
+
+.library-filter__option:has(input:focus-visible) {
+  outline: 3px solid var(--color-focus);
+  outline-offset: 2px;
 }

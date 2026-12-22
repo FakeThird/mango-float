@@ -17,6 +17,7 @@ import AdultToggle from '../components/AdultToggle/AdultToggle.jsx';
 import SearchBar from '../components/SearchBar/SearchBar.jsx';
 import FilterMenu from '../components/FilterMenu/FilterMenu.jsx';
 import LibraryFilter from '../components/LibraryFilter/LibraryFilter.jsx';
+import { isDefaultSort, sortLibrary } from '../utils/librarySort.js';
 import './LibraryPage.css';
 
 export default function LibraryPage() {
@@ -37,7 +38,10 @@ export default function LibraryPage() {
       .finally(() => setLoading(false));
   }, []);
 
-  const shown = useMemo(() => filterLibrary(media, { query, filter }), [media, query, filter]);
+  const shown = useMemo(
+    () => sortLibrary(filterLibrary(media, { query, filter }), filter.sort),
+    [media, query, filter]
+  );
   const filtering = query !== '' || countActiveLibraryFilters(filter) > 0;
 
   async function patchMedia(id, fields) {
@@ -103,7 +107,7 @@ export default function LibraryPage() {
           allowEmpty
         />
         <FilterMenu
-          activeCount={countActiveLibraryFilters(filter)}
+          activeCount={countActiveLibraryFilters(filter) + (isDefaultSort(filter.sort) ? 0 : 1)}
           onReset={() => setFilter(DEFAULT_LIBRARY_FILTER)}
         >
           <LibraryFilter filter={filter} onChange={setFilter} />

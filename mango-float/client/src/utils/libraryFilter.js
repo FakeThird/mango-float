@@ -1,10 +1,21 @@
 // File: client/src/utils/libraryFilter.js
-// Purpose: Library search and filter logic: text search across titles, author, genres and tags, plus type and starred filters.
+// Purpose: Library search and filter logic: text search across titles, author, genres and tags, plus reading status, type and starred filters.
 
-export const DEFAULT_LIBRARY_FILTER = { types: [], starred: 'any' };
+import { DEFAULT_SORT } from './librarySort.js';
+
+export const DEFAULT_LIBRARY_FILTER = {
+  types: [],
+  statuses: [],
+  starred: 'any',
+  sort: DEFAULT_SORT,
+};
 
 export function countActiveLibraryFilters(filter) {
-  return (filter.types.length > 0 ? 1 : 0) + (filter.starred !== 'any' ? 1 : 0);
+  return (
+    (filter.types.length > 0 ? 1 : 0) +
+    (filter.statuses.length > 0 ? 1 : 0) +
+    (filter.starred !== 'any' ? 1 : 0)
+  );
 }
 
 const normalize = (text) => String(text ?? '').toLowerCase();
@@ -26,6 +37,7 @@ export function filterLibrary(items, { query, filter }) {
 
   return items.filter((item) => {
     if (filter.types.length > 0 && !filter.types.includes(item.type)) return false;
+    if (filter.statuses.length > 0 && !filter.statuses.includes(item.readingStatus)) return false;
     if (filter.starred === 'starred' && !item.starred) return false;
     if (filter.starred === 'unstarred' && item.starred) return false;
     if (words.length === 0) return true;
