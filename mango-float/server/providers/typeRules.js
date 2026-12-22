@@ -1,7 +1,12 @@
 // File: server/providers/typeRules.js
-// Purpose: Resolves the media type from base format, country of origin, and adult flag; adult Korean or Chinese works become pornhwa.
+// Purpose: Resolves the media type from base format, country of origin, and adult flag, and detects adult genre names; adult Korean or Chinese works become pornhwa.
 
 const CHINESE_COUNTRIES = ['CN', 'TW', 'HK'];
+const ADULT_GENRES = ['hentai', 'erotica', 'adult'];
+
+export function hasAdultGenre(names = []) {
+  return names.some((name) => ADULT_GENRES.includes(String(name).trim().toLowerCase()));
+}
 
 export function resolveType({ base = 'manga', country = '', adult = false }) {
   if (base === 'novel') return 'novel';

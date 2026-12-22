@@ -4,12 +4,11 @@
 import { PROVIDERS } from '../config/providers.js';
 import { requestJson } from './http.js';
 import { makeCandidate, toCount } from './candidate.js';
-import { resolveType } from './typeRules.js';
+import { hasAdultGenre, resolveType } from './typeRules.js';
 
 const KEY = 'mangaupdates';
 const BASE_URL = PROVIDERS.mangaupdates.baseUrl;
 const MAX_CATEGORIES = 30;
-const ADULT_GENRES = ['adult', 'hentai'];
 
 const BASE_TYPES = {
   Manga: 'manga',
@@ -32,7 +31,7 @@ function statusOf(record) {
 
 function mapRecord(record) {
   const genres = (record.genres ?? []).map((entry) => entry.genre);
-  const adult = genres.some((genre) => ADULT_GENRES.includes(genre.toLowerCase()));
+  const adult = hasAdultGenre(genres);
   const authors = record.authors ?? [];
   const writers = authors.filter((entry) => entry.type === 'Author');
   const memberCount = Object.values(record.rank?.lists ?? {}).reduce(

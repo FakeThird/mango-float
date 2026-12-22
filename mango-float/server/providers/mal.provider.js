@@ -5,7 +5,7 @@ import { env } from '../config/env.js';
 import { PROVIDERS } from '../config/providers.js';
 import { requestJson } from './http.js';
 import { makeCandidate } from './candidate.js';
-import { resolveType } from './typeRules.js';
+import { hasAdultGenre, resolveType } from './typeRules.js';
 
 const KEY = 'mal';
 const MIN_QUERY_LENGTH = 3;
@@ -56,7 +56,8 @@ function mapNode(node) {
     role: entry.role ?? '',
   }));
   const alternatives = node.alternative_titles ?? {};
-  const adult = node.nsfw === 'black';
+  const genreNames = (node.genres ?? []).map((genre) => genre.name);
+  const adult = node.nsfw === 'black' || hasAdultGenre(genreNames);
 
   return makeCandidate(KEY, {
     providerId: node.id,
@@ -72,7 +73,7 @@ function mapNode(node) {
     background: node.background,
     startDate: node.start_date,
     endDate: node.end_date,
-    genres: (node.genres ?? []).map((genre) => genre.name),
+    genres: genreNames,
     serialization: (node.serialization ?? []).map((entry) => entry.node?.name),
     statistics: {
       score: node.mean,

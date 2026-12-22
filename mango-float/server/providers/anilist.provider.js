@@ -4,7 +4,7 @@
 import { PROVIDERS } from '../config/providers.js';
 import { requestJson, ProviderError } from './http.js';
 import { makeCandidate } from './candidate.js';
-import { resolveType } from './typeRules.js';
+import { hasAdultGenre, resolveType } from './typeRules.js';
 
 const KEY = 'anilist';
 
@@ -72,6 +72,7 @@ function mapMedia(media) {
   }));
   const creators = staff.filter((member) => /story|art/i.test(member.role)).map((member) => member.name);
   const title = media.title ?? {};
+    const adult = Boolean(media.isAdult) || hasAdultGenre(media.genres ?? []);
 
   return makeCandidate(KEY, {
     providerId: media.id,
@@ -81,9 +82,9 @@ function mapMedia(media) {
     type: resolveType({
       base: media.format === 'NOVEL' ? 'novel' : 'manga',
       country: media.countryOfOrigin,
-      adult: media.isAdult,
+      adult: adult,
     }),
-    isAdult: media.isAdult,
+    isAdult: adult,
     author: [...new Set(creators)].join(', '),
     staff,
     coverUrl: media.coverImage?.extraLarge || media.coverImage?.large,
