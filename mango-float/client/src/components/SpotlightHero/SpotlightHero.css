@@ -251,6 +251,27 @@
   padding: var(--space-4);
 }
 
+/* Thin mango bar along the bottom of the stage; fills once per slide, matching the cycle */
+.spotlight__timer {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2;
+  height: var(--progress-strip);
+  background: var(--color-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+  animation: hero-timer var(--hero-cycle) linear forwards;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .spotlight__timer {
+    display: none;
+  }
+}
+
 @media (max-width: 640px) {
   .spotlight__stage {
     grid-template-columns: minmax(0, 1fr);
@@ -260,3 +281,4 @@
     width: var(--hero-cover-width);
   }
 }
+

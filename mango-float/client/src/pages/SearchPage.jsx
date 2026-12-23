@@ -188,7 +188,7 @@ export default function SearchPage() {
       )}
 
       {response && response.results.length > 0 && (
-        <ul className="search-page__results">
+        <ul className="search-page__results pour-stagger">
           {response.results.map((result) => (
             <SearchResult
               key={result.id}

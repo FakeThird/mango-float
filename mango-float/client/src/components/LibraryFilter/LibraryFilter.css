@@ -1,14 +1,15 @@
 /* File: client/src/components/LibraryFilter/LibraryFilter.css
-   Purpose: Quiet sort and filter panel: small uppercase section labels with option pills that light up mango when chosen; values come from tokens.css. */
+   Purpose: Quiet sort and filter panel: every option fills an equal cell in a two-column grid, chosen ones light up mango; values come from tokens.css. */
 
 .library-filter {
   display: grid;
   gap: var(--space-3);
 }
 
+/* Two equal columns; every pill and button below fills its cell */
 .library-filter__group {
-  display: flex;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: var(--space-1);
   min-width: 0;
   border: none;
@@ -16,6 +17,7 @@
 
 /* Section label: small, uppercase, one graham rule under it */
 .library-filter__group legend {
+  grid-column: 1 / -1;
   width: 100%;
   margin-bottom: var(--space-2);
   padding-bottom: var(--space-1);
@@ -28,32 +30,53 @@
   text-transform: uppercase;
 }
 
-/* The sort dropdown takes its own full row above the direction pills */
+/* The dropdown and the single toggle buttons take the full width of their section */
+.library-filter__group select,
+.library-filter__toggle {
+  grid-column: 1 / -1;
+}
+
 .library-filter__group select {
-  flex: 1 0 100%;
   height: var(--control-size);
-  margin-bottom: var(--space-1);
   font-size: 0.9rem;
 }
 
-/* Options are pills, so many choices read as one calm row instead of a long list */
-.library-filter__option {
+/* Option pills and toggle buttons share one look, centered in equal-width cells */
+.library-filter__option,
+.library-filter__toggle {
   position: relative;
-  display: inline-flex;
+  display: flex;
   align-items: center;
+  justify-content: center;
+  gap: var(--space-1);
+  min-width: 0;
   padding: 2px var(--space-3);
   background: var(--color-surface);
   border: 2px solid var(--color-border);
   border-radius: var(--radius-pill);
+  color: var(--color-text);
   cursor: pointer;
   font-size: 0.85rem;
   line-height: 1.6;
+  text-align: center;
   transition:
     background var(--duration-fast) var(--ease-flow),
     border-color var(--duration-fast) var(--ease-flow);
 }
 
-/* The real checkbox or radio stays in the page for keyboards and screen readers, just not drawn */
+/* An odd last option stretches across both columns so no row ends short */
+.library-filter__option:last-of-type:nth-of-type(odd) {
+  grid-column: 1 / -1;
+}
+
+/* Toggle buttons are as tall as the dropdown above them */
+.library-filter__toggle {
+  height: var(--control-size);
+  border-color: var(--color-graham);
+  font-weight: 600;
+}
+
+/* The real checkbox stays in the page for keyboards and screen readers, just not drawn */
 .library-filter__option input {
   position: absolute;
   inset: 0;
@@ -62,24 +85,50 @@
   pointer-events: none;
 }
 
-.library-filter__option:hover {
+.library-filter__option:hover,
+.library-filter__toggle:hover {
   background: var(--color-milk);
-  border-color: var(--color-graham);
+  border-color: var(--color-graham-dark);
 }
 
-/* Chosen: mango fill, darker edge and bolder text, so it never relies on color alone */
-.library-filter__option:has(input:checked) {
+/* Chosen or active: mango fill, darker edge, bolder text, so it never relies on color alone */
+.library-filter__option:has(input:checked),
+.library-filter__toggle--on {
   background: var(--color-accent);
   border-color: var(--color-on-accent);
   color: var(--color-on-accent);
   font-weight: 700;
 }
 
-.library-filter__option:has(input:checked):hover {
+.library-filter__option:has(input:checked):hover,
+.library-filter__toggle--on:hover {
   background: var(--color-accent-soft);
 }
 
 .library-filter__option:has(input:focus-visible) {
   outline: 3px solid var(--color-focus);
   outline-offset: 2px;
+}
+
+/* Sort row: dropdown plus a square icon button on the same line */
+.library-filter__group--sort {
+  grid-template-columns: minmax(0, 1fr) var(--control-size);
+}
+
+.library-filter__group--sort select {
+  grid-column: auto;
+}
+
+.library-filter__toggle--icon {
+  grid-column: auto;
+  width: var(--control-size);
+  padding: 0;
+  font-size: 1.1rem;
+}
+
+/* Centered text: the select's own padding is removed so the 36px box shows the whole line */
+.library-filter__group select {
+  padding-block: 0;
+  padding-inline: var(--space-3);
+  line-height: normal;
 }

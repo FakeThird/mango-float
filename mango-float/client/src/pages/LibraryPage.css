@@ -43,3 +43,7 @@
   border-color: var(--color-danger);
   color: var(--color-danger);
 }
+
+.library__controls .view-toggle {
+  margin-left: auto;
+}

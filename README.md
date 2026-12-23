@@ -52,7 +52,7 @@ Search for a series (or import your bookmarks), pick the right match, and answer
 | Continuing | You are reading it |
 | Finished | You completed it |
 | Dropped | You stopped reading it |
-| Haven't started | In your library, not started |
+| Unread | In your library, not started |
 
 Imported bookmarks start as **Continuing**, with the chapter taken from the bookmark.
 

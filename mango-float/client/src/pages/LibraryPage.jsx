@@ -17,6 +17,7 @@ import AdultToggle from '../components/AdultToggle/AdultToggle.jsx';
 import SearchBar from '../components/SearchBar/SearchBar.jsx';
 import FilterMenu from '../components/FilterMenu/FilterMenu.jsx';
 import LibraryFilter from '../components/LibraryFilter/LibraryFilter.jsx';
+import ViewToggle from '../components/ViewToggle/ViewToggle.jsx';
 import { isDefaultSort, sortLibrary } from '../utils/librarySort.js';
 import './LibraryPage.css';
 
@@ -29,6 +30,7 @@ export default function LibraryPage() {
   const [query, setQuery] = useState('');
   const [filter, setFilter] = useState(DEFAULT_LIBRARY_FILTER);
   const [showAdult, setShowAdult] = usePersistentFlag('mangoFloat.showAdult', false);
+  const [reviewMode, setReviewMode] = usePersistentFlag('mangoFloat.reviewMode', false);
 
   useEffect(() => {
     api
@@ -113,18 +115,22 @@ export default function LibraryPage() {
           <LibraryFilter filter={filter} onChange={setFilter} />
         </FilterMenu>
         <AdultToggle checked={showAdult} onChange={setShowAdult} />
+        <ViewToggle checked={reviewMode} onChange={setReviewMode} />
       </div>
 
       {error && <p className="library__message library__message--error">{error}</p>}
 
       <MediaGrid
+        key={reviewMode ? 'review' : 'cards'}
         items={shown}
         showAdult={showAdult}
+        mode={reviewMode ? 'review' : 'cards'}
         emptyMessage={
           filtering && media.length > 0 ? 'Nothing matches your search or filters.' : undefined
         }
         onToggleStar={handleToggleStar}
         onDetails={setViewing}
+        onDelete={handleDelete}
       />
 
       {viewing && (

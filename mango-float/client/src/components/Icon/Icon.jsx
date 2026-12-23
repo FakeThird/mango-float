@@ -106,6 +106,47 @@ const PATHS = {
       <path d="M10 14 21 3" />
     </>
   ),
+  list: (
+    <>
+      <path d="M8 6h13" />
+      <path d="M8 12h13" />
+      <path d="M8 18h13" />
+      <path d="M3 6h.01" />
+      <path d="M3 12h.01" />
+      <path d="M3 18h.01" />
+    </>
+  ),
+  'arrow-up': (
+    <>
+      <path d="M12 19V5" />
+      <path d="m5 12 7-7 7 7" />
+    </>
+  ),
+  'arrow-down': (
+    <>
+      <path d="M12 5v14" />
+      <path d="m19 12-7 7-7-7" />
+    </>
+  ),
+  'star-off': (
+    <>
+      <path d="M8.34 8.34 2 9.27l5 4.87L5.82 21 12 17.77 18.18 21l-.59-3.43" />
+      <path d="M18.42 12.76 22 9.27l-6.91-1L12 2l-1.44 2.91" />
+      <path d="M2 2l20 20" />
+    </>
+  ),
+  'chevrons-up': (
+    <>
+      <path d="m17 11-5-5-5 5" />
+      <path d="m17 18-5-5-5 5" />
+    </>
+  ),
+  'chevrons-down': (
+    <>
+      <path d="m7 6 5 5 5-5" />
+      <path d="m7 13 5 5 5-5" />
+    </>
+  ),
 };
 
 export default function Icon({ name, filled = false }) {

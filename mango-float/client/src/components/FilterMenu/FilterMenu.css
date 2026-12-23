@@ -27,11 +27,12 @@
   font-weight: 700;
 }
 
+/* Below the sticky header, so scrolling slides the panel under it instead of over it */
 .filter-menu__panel {
   position: absolute;
   top: 100%;
   right: 0;
-  z-index: var(--z-nav);
+  z-index: var(--z-menu);
   display: grid;
   gap: var(--space-3);
   width: var(--menu-width);

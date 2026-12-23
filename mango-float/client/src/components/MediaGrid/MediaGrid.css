@@ -1,20 +1,33 @@
 /* File: client/src/components/MediaGrid/MediaGrid.css
-   Purpose: Grid layout for media cards; values come from tokens.css. */
+   Purpose: Grid layout for media cards, the compact review layout, and the leaving state; values come from tokens.css. */
 
+/* Positioned so each item's offset is measured from the grid (used for the glide). */
 .media-grid {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(var(--card-min-width), 1fr));
   gap: var(--space-3);
-  align-items: stretch;
   margin-top: var(--space-3);
-  animation: fade-in var(--duration-base) var(--ease-flow) backwards;
+}
+
+.media-grid--review {
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2);
+}
+
+/* The wrapper takes the row height; the card inside stretches to fill it. */
+.media-grid__item {
+  display: grid;
+}
+
+/* Filtered out or deleted: thin out and sink, and stop catching clicks. */
+.media-grid .media-grid__item--leaving {
+  animation: pour-out var(--duration-base) var(--ease-flow) forwards;
+  animation-delay: 0ms;
+  pointer-events: none;
 }
 
 .media-grid__empty {
   margin-top: var(--space-3);
-  padding: var(--space-4);
-  background: var(--color-surface);
-  border: 2px dashed var(--color-border-strong);
-  border-radius: var(--radius-1);
   color: var(--color-text-muted);
 }

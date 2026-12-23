@@ -111,9 +111,17 @@
   --menu-width: 18rem;
   --menu-max-height: 70vh;
 
-  /* card actions */
+  /* library */
   --card-action: 40px;
+  --pour-distance: 28px;
+  --pour-step: 45ms;
 
   /* bookmarks cover*/
   --review-cover: 64px;
+
+  /* hero cycle */
+  --hero-cycle: 7s;
+
+  /* header */
+  --z-menu: 40;
 }

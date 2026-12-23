@@ -1,7 +1,7 @@
 // File: client/src/components/SpotlightHero/SpotlightHero.jsx
 // Purpose: Home hero whose whole stage is a link to the series; kicker and pager on top, one-line title, three-line synopsis, and the pager dots as the last row.
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import ChapterCheckTip from '../ChapterCheckTip/ChapterCheckTip.jsx';
 import Icon from '../Icon/Icon.jsx';
@@ -12,6 +12,8 @@ import {
   labelFor,
 } from '../../constants/mediaOptions.js';
 import './SpotlightHero.css';
+
+const CYCLE_MS = 7000;
 
 function buildChips(media) {
   return [
@@ -37,13 +39,43 @@ export default function SpotlightHero({ items, showAdult, check }) {
   const jump = (target) =>
     setView({ index: target, direction: target > index ? 'next' : 'prev' });
 
+  const [hovered, setHovered] = useState(false);
+  const [focused, setFocused] = useState(false);
+  const [tabHidden, setTabHidden] = useState(() => document.hidden);
+  const paused = hovered || focused || tabHidden;
+
+  useEffect(() => {
+    const handleVisibility = () => setTabHidden(document.hidden);
+
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, []);
+
+  // One steady beat: move to the next series every CYCLE_MS, restarting after any manual move.
+  useEffect(() => {
+    const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (count < 2 || paused || reduced) return undefined;
+
+    const timer = setTimeout(() => step(1), CYCLE_MS);
+    return () => clearTimeout(timer);
+  }, [index, count, paused]);
+
   const coverHidden = media?.isAdult && !showAdult;
   const coverClass = coverHidden
     ? 'spotlight__cover spotlight__cover--hidden spotlight__swap'
     : 'spotlight__cover spotlight__swap';
 
   return (
-    <section className="spotlight" aria-label="Featured series">
+    <section
+      className="spotlight"
+      aria-label="Featured series"
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      onFocus={() => setFocused(true)}
+      onBlur={(event) => {
+        if (!event.currentTarget.contains(event.relatedTarget)) setFocused(false);
+      }}
+    >
       {media ? (
         <div className={`spotlight__stage spotlight__stage--${view.direction}`}>
           <div key={`cover-${media.id}`} className={coverClass}>
@@ -110,6 +142,9 @@ export default function SpotlightHero({ items, showAdult, check }) {
             aria-label={`Open ${media.title}`}
             title={`Open ${media.title}`}
           />
+          {count > 1 && !paused && (
+            <span key={`timer-${index}`} className="spotlight__timer" aria-hidden="true" />
+          )}
         </div>
       ) : (
         <div className="spotlight__empty">

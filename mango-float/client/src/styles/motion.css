@@ -30,6 +30,55 @@
   to { opacity: 1; transform: none; }
 }
 
+/* Condensed-milk pour: drops in from above, stretches slightly, then settles. */
+@keyframes pour-in {
+  0% {
+    opacity: 0;
+    transform: translateY(calc(var(--pour-distance) * -1)) scale(0.96, 1.08);
+  }
+  60% {
+    opacity: 1;
+    transform: translateY(4px) scale(1.01, 0.98);
+  }
+  100% {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Leaving items thin out and sink a little before they are removed. */
+@keyframes pour-out {
+  from { opacity: 1; transform: none; }
+  to { opacity: 0; transform: translateY(12px) scale(0.92); }
+}
+
+/* Add to a list container: each child pours in, a few milliseconds after the one before it. */
+.pour-stagger > * {
+  --pour-index: 0;
+  transform-origin: 50% 0;
+  animation: pour-in var(--duration-slow) var(--ease-flow) backwards;
+  animation-delay: calc(var(--pour-index) * var(--pour-step));
+}
+
+/* After the twelfth item the delay stops growing, so long lists still fill quickly. */
+.pour-stagger > :nth-child(n + 12) { --pour-index: 11; }
+.pour-stagger > :nth-child(2) { --pour-index: 1; }
+.pour-stagger > :nth-child(3) { --pour-index: 2; }
+.pour-stagger > :nth-child(4) { --pour-index: 3; }
+.pour-stagger > :nth-child(5) { --pour-index: 4; }
+.pour-stagger > :nth-child(6) { --pour-index: 5; }
+.pour-stagger > :nth-child(7) { --pour-index: 6; }
+.pour-stagger > :nth-child(8) { --pour-index: 7; }
+.pour-stagger > :nth-child(9) { --pour-index: 8; }
+.pour-stagger > :nth-child(10) { --pour-index: 9; }
+.pour-stagger > :nth-child(11) { --pour-index: 10; }
+
+/* Hero timer bar: fills once per slide */
+@keyframes hero-timer {
+  from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *,
   *::before,

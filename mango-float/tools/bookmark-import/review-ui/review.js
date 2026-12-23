@@ -5,7 +5,7 @@ const READING_STATUSES = [
   { value: 'continuing', label: 'Continuing' },
   { value: 'dropped', label: 'Dropped' },
   { value: 'finished', label: 'Finished' },
-  { value: 'not_started', label: "Haven't started" },
+  { value: 'not_started', label: "Unread" },
 ];
 
 const TYPES = [

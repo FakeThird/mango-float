@@ -5,7 +5,7 @@ export const READING_STATUS_OPTIONS = [
   { value: 'continuing', label: 'Continuing' },
   { value: 'dropped', label: 'Dropped' },
   { value: 'finished', label: 'Finished' },
-  { value: 'not_started', label: "Haven't started" },
+  { value: 'not_started', label: 'Unread' },
 ];
 
 export const TYPE_OPTIONS = [
@@ -14,8 +14,8 @@ export const TYPE_OPTIONS = [
   { value: 'manhua', label: 'Manhua' },
   { value: 'webtoon', label: 'Webtoon' },
   { value: 'novel', label: 'Novel' },
-  { value: 'other', label: 'Other' },
   { value: 'pornhwa', label: 'Pornhwa' },
+  { value: 'other', label: 'Other' },
 ];
 
 export const PUBLISH_STATUS_OPTIONS = [

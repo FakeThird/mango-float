@@ -1,0 +1,21 @@
+/* File: client/src/components/ViewToggle/ViewToggle.css
+   Purpose: Pill switch for review mode: graham when off, mango when on; values come from tokens.css. */
+
+.view-toggle {
+  flex-shrink: 0;
+  height: var(--field-height);
+  padding: 0 var(--space-3);
+  background: var(--color-graham-light);
+  border-color: var(--color-graham-dark);
+  color: var(--color-text);
+}
+
+.view-toggle--on {
+  background: var(--color-accent);
+  border-color: var(--color-on-accent);
+  color: var(--color-on-accent);
+}
+
+.view-toggle--on:hover {
+  background: var(--color-accent-soft);
+}

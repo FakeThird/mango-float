@@ -1,14 +1,16 @@
 // File: client/src/components/LibraryFilter/LibraryFilter.jsx
-// Purpose: Library sort and filter controls: sort order and direction, reading status, media types, and starred state.
+// Purpose: Library sort and filter controls: sort field with one direction button, reading status, media types, and a single tracked filter button.
 
 import { READING_STATUS_OPTIONS, TYPE_OPTIONS } from '../../constants/mediaOptions.js';
 import { SORT_OPTIONS } from '../../utils/librarySort.js';
+import Icon from '../Icon/Icon.jsx';
 import './LibraryFilter.css';
 
-const STARRED_OPTIONS = [
-  { value: 'any', label: 'Any' },
-  { value: 'starred', label: 'Starred' },
-  { value: 'unstarred', label: 'Not starred' },
+// One button steps through these in order; the stored values stay the same as before.
+const TRACKED_STATES = [
+  { value: 'any', label: 'Any', icon: 'star', filled: false },
+  { value: 'starred', label: 'Tracked', icon: 'star', filled: true },
+  { value: 'unstarred', label: 'Not tracked', icon: 'star-off', filled: false },
 ];
 
 const toggleValue = (list, value) =>
@@ -16,16 +18,23 @@ const toggleValue = (list, value) =>
 
 export default function LibraryFilter({ filter, onChange }) {
   const sortOption = SORT_OPTIONS.find((option) => option.key === filter.sort.key) ?? SORT_OPTIONS[0];
-  const otherDirection = sortOption.defaultDirection === 'asc' ? 'desc' : 'asc';
+  const direction = filter.sort.direction;
+  const trackedIndex = TRACKED_STATES.findIndex((state) => state.value === filter.starred);
+  const tracked = TRACKED_STATES[Math.max(trackedIndex, 0)];
+  const nextTracked = TRACKED_STATES[(Math.max(trackedIndex, 0) + 1) % TRACKED_STATES.length];
 
   function changeSort(key) {
     const option = SORT_OPTIONS.find((entry) => entry.key === key);
     onChange({ ...filter, sort: { key, direction: option.defaultDirection } });
   }
 
+  function reverseSort() {
+    onChange({ ...filter, sort: { ...filter.sort, direction: direction === 'asc' ? 'desc' : 'asc' } });
+  }
+
   return (
     <div className="library-filter">
-      <fieldset className="library-filter__group">
+      <fieldset className="library-filter__group library-filter__group--sort">
         <legend>Sort by</legend>
         <select
           value={filter.sort.key}
@@ -38,17 +47,15 @@ export default function LibraryFilter({ filter, onChange }) {
             </option>
           ))}
         </select>
-        {[sortOption.defaultDirection, otherDirection].map((direction) => (
-          <label key={direction} className="library-filter__option">
-            <input
-              type="radio"
-              name="library-sort-direction"
-              checked={filter.sort.direction === direction}
-              onChange={() => onChange({ ...filter, sort: { ...filter.sort, direction } })}
-            />
-            {sortOption.labels[direction]}
-          </label>
-        ))}
+        <button
+          type="button"
+          className="library-filter__toggle library-filter__toggle--icon"
+          aria-label={`Order: ${sortOption.labels[direction]}. Press to reverse.`}
+          title={sortOption.labels[direction]}
+          onClick={reverseSort}
+        >
+          <Icon name={direction === 'asc' ? 'chevrons-up' : 'chevrons-down'} />
+        </button>
       </fieldset>
 
       <fieldset className="library-filter__group">
@@ -82,18 +89,20 @@ export default function LibraryFilter({ filter, onChange }) {
       </fieldset>
 
       <fieldset className="library-filter__group">
-        <legend>Starred</legend>
-        {STARRED_OPTIONS.map((option) => (
-          <label key={option.value} className="library-filter__option">
-            <input
-              type="radio"
-              name="library-starred"
-              checked={filter.starred === option.value}
-              onChange={() => onChange({ ...filter, starred: option.value })}
-            />
-            {option.label}
-          </label>
-        ))}
+        <legend>Tracked</legend>
+        <button
+          type="button"
+          className={
+            filter.starred === 'any'
+              ? 'library-filter__toggle'
+              : 'library-filter__toggle library-filter__toggle--on'
+          }
+          aria-label={`Tracked filter: ${tracked.label}. Press for ${nextTracked.label}.`}
+          onClick={() => onChange({ ...filter, starred: nextTracked.value })}
+        >
+          <Icon name={tracked.icon} filled={tracked.filled} />
+          {tracked.label}
+        </button>
       </fieldset>
     </div>
   );
